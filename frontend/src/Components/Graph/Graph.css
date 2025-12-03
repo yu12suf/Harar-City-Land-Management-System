@@ -1,0 +1,69 @@
+/* Container for the graphs */
+.graph-container {
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  gap: 30px;
+  flex-wrap: wrap;
+  margin: 80px 20px;
+  padding: 20px;
+  /* Modern dark background gradient */
+  background: linear-gradient(90deg, #1a1a2e 0%, #16213e 100%);
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  /* Stronger shadow for dark theme */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect for graph container */
+.graph-container:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.6);
+  /* Enhanced hover shadow */
+}
+
+/* Individual graph cards */
+.graph-1,
+.graph-2,
+.graph-3 {
+  flex: 1;
+  min-width: 300px;
+  max-width: 500px;
+  text-align: center;
+  /* Dark card background */
+  background: #282c3f;
+  border-radius: 16px;
+  padding: 80px 20px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  /* Subtle shadow for cards */
+  margin-bottom: 50px;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+}
+
+/* Hover effect for individual graph cards */
+.graph-1:hover,
+.graph-2:hover,
+.graph-3:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+  /* Enhanced hover shadow for cards */
+  background-color: #34384d;
+  /* Slightly lighter on hover */
+}
+
+/* Graph titles */
+.graph-1 h2,
+.graph-2 h2,
+.graph-3 h2 {
+  font-size: 22px;
+  font-weight: 700;
+  /* Lighter color for titles on dark background */
+  color: #bb86fc;
+  /* A modern purple for contrast */
+  margin-bottom: 60px;
+  border-bottom: 2px solid #5a5a5a;
+  /* Lighter border for dark theme */
+  padding-bottom: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}

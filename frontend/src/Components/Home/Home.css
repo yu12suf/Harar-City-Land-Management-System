@@ -1,0 +1,234 @@
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+:root {
+  /* Dark theme palette */
+  --primary-bg: #121212;
+  /* Very dark background */
+  --secondary-bg: #1a1a2e;
+  /* Darker main background */
+  --card-bg: #282c3f;
+  /* Dark card background */
+  --text-light: #f0f0f0;
+  /* Light text */
+  --text-medium: #e0e0e0;
+  /* Medium light text */
+  --text-dark: #1a1a2e;
+  /* Dark text for contrast */
+  --border-color: #3a3f57;
+  /* Darker border */
+  --header-bg: linear-gradient(90deg, #2d3748, #234d26);
+  /* Header gradient */
+  --table-header-bg: #34384d;
+  /* Dark table header */
+  --table-row-even: #2e3247;
+  /* Even row background */
+  --table-row-hover: #3f445f;
+  /* Row hover background */
+  --purple-accent: #bb86fc;
+  /* Modern purple accent */
+  --teal-accent: #03dac6;
+  /* Modern teal accent */
+  --red-accent: #cf6679;
+  /* Modern reddish accent */
+  --input-bg: #3f445f;
+  /* Dark input background */
+  --input-border: #4a4e69;
+  /* Dark input border */
+
+  --border-radius: 8px;
+  --shadow: 0 4px 18px rgba(0, 0, 0, 0.3);
+  /* Stronger shadow */
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", sans-serif;
+  background: var(--primary-bg);
+  margin: 0;
+  color: var(--text-light);
+  line-height: 1.5;
+}
+
+/* Home Page Container */
+.home-container {
+  padding: 20px;
+  background-color: var(--secondary-bg);
+  /* Darker main content background */
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow);
+  color: var(--text-medium);
+}
+
+/* Search Section Styling (Moved from Layout.js for better encapsulation) */
+.search-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-bottom: 2rem;
+  gap: 1rem;
+  /* Space between input and button */
+  flex-wrap: wrap;
+  /* Allow wrapping on small screens */
+}
+
+.search-section .MuiTextField-root {
+  /* Target the Material-UI TextField root */
+  min-width: 280px;
+  /* Ensure enough width for input */
+}
+
+.search-section .MuiOutlinedInput-root {
+  background-color: var(--input-bg);
+  color: var(--text-light);
+  border-radius: var(--border-radius);
+}
+
+.search-section .MuiOutlinedInput-root fieldset {
+  border-color: var(--input-border);
+}
+
+.search-section .MuiOutlinedInput-root:hover fieldset {
+  border-color: var(--purple-accent);
+}
+
+.search-section .MuiOutlinedInput-root.Mui-focused fieldset {
+  border-color: var(--teal-accent);
+}
+
+.search-section .MuiInputLabel-root {
+  color: var(--text-medium);
+}
+
+.search-section .MuiInputLabel-root.Mui-focused {
+  color: var(--teal-accent);
+}
+
+.search-section .MuiButton-root {
+  /* Styling for the search button */
+  background: linear-gradient(90deg, var(--purple-accent) 0%, var(--teal-accent) 100%);
+  color: var(--text-dark);
+  font-weight: 600;
+  padding: 0.7rem 1.5rem;
+  border-radius: var(--border-radius);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+}
+
+.search-section .MuiButton-root:hover {
+  background: linear-gradient(90deg, #9c6ad6 0%, #01a299 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* Table Styles */
+.table-container {
+  width: 100%;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  scrollbar-color: var(--purple-accent) var(--card-bg);
+  /* Custom scrollbar */
+  border-radius: var(--border-radius);
+  border: 1px solid var(--border-color);
+  background: var(--card-bg);
+  /* Table background */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+.table-container::-webkit-scrollbar {
+  height: 6px;
+}
+
+.table-container::-webkit-scrollbar-thumb {
+  background: var(--purple-accent);
+  border-radius: 6px;
+}
+
+.data-table {
+  width: max-content;
+  min-width: 100%;
+  /* Ensure table takes full width of container */
+  border-collapse: separate;
+  border-spacing: 0;
+  background: var(--card-bg);
+  font-size: 0.95rem;
+  color: var(--text-medium);
+}
+
+.data-table th {
+  background: var(--table-header-bg);
+  color: var(--purple-accent);
+  /* Purple header text */
+  text-align: left;
+  padding: 12px 16px;
+  font-weight: 600;
+  font-size: 0.9rem;
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  text-transform: uppercase;
+}
+
+.data-table td {
+  padding: 10px 16px;
+  border-bottom: 1px solid var(--border-color);
+  color: var(--text-medium);
+  font-weight: 400;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  overflow: hidden;
+  max-width: 250px;
+  /* Increased max-width for content */
+}
+
+.data-table tbody tr:nth-child(even) {
+  background: var(--table-row-even);
+}
+
+.data-table tbody tr:hover {
+  background: var(--table-row-hover);
+  transition: background 0.2s ease;
+}
+
+/* Responsive */
+@media (max-width: 1024px) {
+  .home-container {
+    padding: 15px;
+  }
+}
+
+@media (max-width: 768px) {
+  .search-section {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .search-section .MuiTextField-root {
+    min-width: unset;
+    width: 100%;
+  }
+
+  .search-section .MuiButton-root {
+    width: 100%;
+  }
+
+  .data-table td,
+  .data-table th {
+    padding: 8px 10px;
+    font-size: 0.85rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .home-container {
+    padding: 10px;
+  }
+
+  .data-table td,
+  .data-table th {
+    font-size: 0.8rem;
+  }
+}

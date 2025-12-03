@@ -1,0 +1,548 @@
+/* Container */
+.audit-logs-container {
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  /* Modern dark gradient */
+  padding: 2rem;
+  border-radius: 12px;
+  /* Increased border-radius for modern look */
+  margin: 2rem auto;
+  max-width: 1400px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  /* Stronger shadow */
+  color: #f0f0f0;
+  /* Light text color for overall container */
+}
+
+/* Page Title */
+.audit-logs-container h2 {
+  color: #bb86fc;
+  /* Modern purple for titles */
+  margin-bottom: 25px;
+  font-size: 2em;
+  border-bottom: 2px solid #5a5a5a;
+  /* Lighter border for dark theme */
+  padding-bottom: 15px;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Filter Panel */
+.filter-panel {
+  background: #282c3f;
+  /* Darker background for filter panel */
+  padding: 1.5rem;
+  border-radius: 8px;
+  margin-bottom: 2rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  /* Subtle shadow for filter panel */
+}
+
+.date-filters,
+.action-filters {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.filter-panel input[type="datetime-local"],
+.filter-panel input[type="text"],
+.filter-panel select {
+  padding: 0.75rem 1rem;
+  /* Slightly more padding */
+  border: 1px solid #4a4e69;
+  /* Darker border for inputs */
+  border-radius: 8px;
+  /* More rounded inputs */
+  min-width: 200px;
+  font-family: "Inter", sans-serif;
+  /* Modern font */
+  background-color: #3f445f;
+  /* Darker input background */
+  color: #f0f0f0;
+  /* Light text for inputs */
+  outline: none;
+  /* Remove default outline */
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.filter-panel input[type="datetime-local"]:focus,
+.filter-panel input[type="text"]:focus,
+.filter-panel select:focus {
+  border-color: #03dac6;
+  /* Teal focus border */
+  box-shadow: 0 0 0 3px rgba(3, 218, 198, 0.3);
+  /* Teal glow on focus */
+}
+
+.filter-panel select {
+  background-color: #3f445f;
+  /* Darker select background */
+  cursor: pointer;
+  -webkit-appearance: none;
+  /* Remove default select arrow */
+  -moz-appearance: none;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22%23f0f0f0%22%3E%3Cpath%20d%3D%22M7%2C10L12%2C15L17%2C10H7Z%22%2F%3E%3C%2Fsvg%3E");
+  /* Custom SVG arrow for dark theme */
+  background-repeat: no-repeat;
+  background-position: right 0.7em top 50%;
+  background-size: 0.8em auto;
+}
+
+.filter-panel option {
+  background-color: #3f445f;
+  /* Dark background for dropdown options */
+  color: #f0f0f0;
+  /* Light text for dropdown options */
+}
+
+.export-btn {
+  align-self: flex-end;
+  padding: 0.6rem 1.8rem;
+  /* Increased padding for better button size */
+  background: #03dac6;
+  /* Teal for export button */
+  color: #1a1a2e;
+  /* Dark text for light button */
+  border: none;
+  border-radius: 8px;
+  /* More rounded button */
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease,
+    box-shadow 0.3s ease;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(3, 218, 198, 0.3);
+  /* Teal shadow */
+}
+
+.export-btn:hover {
+  background: #01a299;
+  /* Darker teal on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(3, 218, 198, 0.4);
+}
+
+/* Table */
+.audit-logs-table-wrapper {
+  overflow-x: auto;
+  margin-bottom: 1.5rem;
+  border-radius: 8px;
+  border: 1px solid #3a3f57;
+  /* Darker border for table wrapper */
+  background-color: #282c3f;
+  /* Darker table background */
+}
+
+.audit-logs-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  /* Slightly larger font */
+  color: #e0e0e0;
+  /* Default text color for table content */
+}
+
+.audit-logs-table th {
+  background: #34384d;
+  padding: 1rem;
+  text-align: left;
+  font-weight: 600;
+  position: sticky;
+  top: 0;
+  cursor: pointer;
+  user-select: none;
+  border-bottom: 2px solid #5a5a5a;
+  white-space: nowrap;
+  color: #bb86fc;
+  text-transform: uppercase;
+  font-size: 0.9em;
+  z-index: 2;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  /* Subtle shadow for sticky header */
+}
+
+.audit-logs-table th:hover {
+  background: #3f445f;
+  /* Slightly lighter on hover */
+}
+
+.audit-logs-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #3a3f57;
+  /* Darker border for cells */
+  white-space: nowrap;
+}
+
+.audit-logs-table tr:nth-child(even) {
+  background-color: #2e3247;
+  /* Slightly different shade for even rows */
+}
+
+.audit-logs-table tr:hover {
+  background-color: #3f445f;
+  /* Lighter shade on hover for rows */
+  transition: background-color 0.2s;
+}
+
+.audit-logs-table tr.fade-in-row {
+  animation: fadeInRow 0.6s ease;
+}
+@keyframes fadeInRow {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.audit-logs-table .log-row {
+  cursor: pointer;
+  transition: background-color 0.2s, box-shadow 0.2s, border 0.2s;
+}
+.audit-logs-table .log-row:hover {
+  background-color: #3f445f;
+  box-shadow: 0 4px 16px rgba(3, 218, 198, 0.1);
+  border-left: 4px solid #03dac6;
+}
+
+.timestamp {
+  font-family: "JetBrains Mono", monospace;
+  /* A modern monospace font */
+  white-space: nowrap;
+  color: #a0a0a0;
+  /* Slightly lighter for timestamps */
+}
+
+.log-row {
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.log-row:hover {
+  background-color: #3f445f;
+  /* Lighter on hover */
+}
+
+.action-badge {
+  padding: 0.35rem 0.9rem;
+  /* Increased padding */
+  border-radius: 20px;
+  font-size: 0.85rem;
+  /* Slightly larger font */
+  font-weight: 600;
+  color: #1a1a2e;
+  /* Dark text for light badges */
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  white-space: nowrap;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  /* Subtle shadow for badges */
+}
+
+/* Action Badge Colors (Adjusted for dark theme visibility) */
+.bg-green {
+  background-color: #69f0ae;
+  /* Lighter green */
+}
+
+.bg-blue {
+  background-color: #82b1ff;
+  /* Lighter blue */
+}
+
+.bg-yellow {
+  background-color: #ffee58;
+  /* Lighter yellow */
+  color: #1a1a2e;
+  /* Ensure dark text on light yellow */
+}
+
+.bg-red {
+  background-color: #ff8a80;
+  /* Lighter red */
+}
+
+.bg-purple {
+  background-color: #b388ff;
+  /* Lighter purple */
+}
+
+.bg-gray {
+  background-color: #a0a0a0;
+  /* Lighter gray */
+}
+
+.bg-orange {
+  background-color: #ffab40;
+  /* Lighter orange */
+}
+
+.bg-teal {
+  background-color: #64ffda;
+  /* Lighter teal */
+}
+
+.bg-indigo {
+  background-color: #7c4dff;
+  /* Lighter indigo */
+}
+
+.no-data {
+  text-align: center;
+  padding: 2rem !important;
+  color: #b0b0b0;
+  /* Lighter gray for no data message */
+}
+
+/* Pagination */
+.audit-logs-pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1.5rem;
+  color: #f0f0f0;
+  /* Light text for pagination info */
+}
+
+.audit-logs-pagination button {
+  padding: 0.6rem 1.5rem;
+  /* Increased padding */
+  border-radius: 8px;
+  /* More rounded buttons */
+  border: 1px solid #bb86fc;
+  /* Purple border */
+  background: #bb86fc;
+  /* Purple background */
+  color: #1a1a2e;
+  /* Dark text for light button */
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 4px 10px rgba(187, 134, 252, 0.3);
+  /* Purple shadow */
+}
+
+.audit-logs-pagination button:hover:not(:disabled) {
+  background: #9c6ad6;
+  /* Darker purple on hover */
+  border-color: #9c6ad6;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(187, 134, 252, 0.4);
+}
+
+.audit-logs-pagination button:disabled {
+  background: #3f445f;
+  /* Dark gray for disabled */
+  border-color: #4a4e69;
+  /* Darker border */
+  color: #b0b0b0;
+  /* Light gray text for disabled */
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  /* Darker overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  animation: fadeInModal 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+@keyframes fadeInModal {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.modal-audit-content {
+  background: #282c3f;
+  /* Dark modal background */
+  padding: 2.5rem;
+  /* More padding */
+  border-radius: 12px;
+  /* More rounded */
+  width: 90%;
+  max-width: 650px;
+  /* Slightly wider modal */
+  max-height: 85vh;
+  /* Slightly taller */
+  overflow-y: auto;
+  position: relative;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  /* Stronger shadow */
+  color: #f0f0f0;
+  /* Light text for modal content */
+}
+
+.modal-audit-content h3 {
+  margin-top: 0;
+  margin-bottom: 1.8rem;
+  /* More margin */
+  color: #03dac6;
+  /* Teal for modal titles */
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  /* Increased gap */
+  font-size: 1.8em;
+  /* Larger title */
+  border-bottom: 1px solid #5a5a5a;
+  /* Lighter border */
+  padding-bottom: 10px;
+}
+
+.log-details {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  /* Increased gap between details */
+}
+
+.log-details p {
+  margin: 0;
+  line-height: 1.6;
+  /* Increased line height for readability */
+  display: flex;
+  gap: 0.8rem;
+  /* Increased gap */
+  align-items: baseline;
+  /* Align items for better label-value pair */
+}
+
+.log-details strong {
+  color: #bb86fc;
+  /* Purple for labels */
+  min-width: 120px;
+  /* Wider min-width for labels */
+  font-weight: 700;
+}
+
+.modal-audit-content button {
+  margin-top: 2rem;
+  /* More margin */
+  padding: 0.7rem 2rem;
+  /* Larger button */
+  background: #bb86fc;
+  /* Purple for close button */
+  color: #1a1a2e;
+  /* Dark text for light button */
+  border: none;
+  border-radius: 8px;
+  /* More rounded */
+  cursor: pointer;
+  transition: background-color 0.3s, transform 0.2s, box-shadow 0.3s;
+  font-weight: 600;
+  box-shadow: 0 4px 10px rgba(187, 134, 252, 0.3);
+  /* Purple shadow */
+}
+
+.modal-audit-content button:hover {
+  background: #9c6ad6;
+  /* Darker purple on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(187, 134, 252, 0.4);
+}
+
+/* Close icon button in modal */
+.modal-audit-content .close-icon-btn {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  color: #bb86fc;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  cursor: pointer;
+  z-index: 10;
+  transition: color 0.2s;
+}
+.modal-audit-content .close-icon-btn:hover {
+  color: #03dac6;
+}
+
+/* Material-UI filter panel grid */
+.filter-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.2rem;
+  align-items: end;
+}
+
+/* Input adornment icon style */
+.MuiInputAdornment-root .MuiSvgIcon-root {
+  color: #bb86fc;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .audit-logs-container {
+    padding: 1rem;
+    margin: 1rem;
+  }
+
+  .filter-panel {
+    padding: 1rem;
+    grid-template-columns: 1fr;
+  }
+
+  .date-filters,
+  .action-filters {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .filter-panel input[type="datetime-local"],
+  .filter-panel input[type="text"],
+  .filter-panel select {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .export-btn {
+    align-self: stretch;
+  }
+
+  .audit-logs-table td,
+  .audit-logs-table th {
+    padding: 0.5rem;
+    font-size: 0.85rem;
+  }
+
+  .action-badge {
+    padding: 0.2rem 0.5rem;
+    font-size: 0.75rem;
+  }
+
+  .modal-audit-content {
+    width: 95%;
+    padding: 1rem;
+  }
+
+  .log-details p {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .log-details strong {
+    min-width: unset;
+  }
+}

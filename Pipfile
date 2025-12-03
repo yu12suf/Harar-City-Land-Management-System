@@ -1,0 +1,29 @@
+[[source]]
+url = "https://pypi.org/simple"
+verify_ssl = true
+name = "pypi"
+
+[packages]
+django-celery-beat = "==2.5.0"
+asgiref = "==3.7.2"
+celery = "==5.3.4"
+redis = "==5.0.1"
+sqlparse = "<0.6.0,>=0.4.0"
+tzdata = "<2026.0,>=2023.0"
+python-dotenv = "*"
+django = "*"
+djangorestframework = "*"
+djangorestframework-simplejwt = "*"
+django-cors-headers = "*"
+psycopg2-binary = "*"
+pillow = "*"
+pyjwt = "*"
+python-magic = "*"
+python-magic-bin = "*"
+markdown = "*"
+django-filter = "*"
+
+[dev-packages]
+
+[requires]
+python_version = "3.13"

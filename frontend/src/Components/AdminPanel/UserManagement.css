@@ -1,0 +1,514 @@
+/* frontend/src/components/AdminPanel/UserManagement.css */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+/* Global body styling for a dark background */
+body {
+  background-color: #121212;
+  /* Very dark background for the entire page */
+  color: #f0f0f0;
+  /* Default light text color for body content */
+}
+
+.user-management-container {
+  padding: 20px;
+  border-radius: 12px;
+  /* Modern dark background gradient */
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  /* Stronger shadow for dark theme */
+  color: #f0f0f0;
+  /* Light text for dark background */
+}
+
+.user-management-container h2 {
+  color: #bb86fc;
+  /* A modern purple for titles */
+  margin-bottom: 25px;
+  font-size: 2em;
+  border-bottom: 2px solid #5a5a5a;
+  /* Lighter border for dark theme */
+  padding-bottom: 15px;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Header with flex for button alignment */
+.user-management-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 25px;
+  gap: 1rem;
+  font-family: "Poppins", sans-serif;
+  color: #f0f0f0;
+  /* Ensure header text is visible */
+}
+
+.app-message {
+  padding: 10px 15px;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  font-weight: 500;
+  font-family: "Poppins", sans-serif;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  /* Add shadow for messages */
+}
+
+.app-message.success {
+  background-color: #03dac6;
+  /* Teal for success */
+  color: #1a1a2e;
+  /* Dark text for light background */
+  border: 1px solid #01a299;
+}
+
+.app-message.error {
+  background-color: #cf6679;
+  /* Reddish for error */
+  color: #1a1a2e;
+  /* Dark text for light background */
+  border: 1px solid #b04e60;
+}
+
+/* Empty state styling */
+.empty-state {
+  text-align: center;
+  color: #b0b0b0;
+  /* Lighter gray for empty state */
+  font-size: 1.1em;
+  margin: 40px 0;
+  opacity: 0.85;
+  animation: fadeIn 0.5s;
+}
+
+.add-user-button {
+  background-color: #03dac6;
+  /* Teal for add button */
+  color: #1a1a2e;
+  /* Dark text for light button */
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  font-size: 1em;
+  font-family: "Poppins", sans-serif;
+  margin-bottom: 25px;
+  box-shadow: 0 4px 10px rgba(3, 218, 198, 0.3);
+  /* Shadow matching button color */
+  font-weight: 600;
+}
+
+.add-user-button:hover {
+  background-color: #01a299;
+  /* Darker teal on hover */
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(3, 218, 198, 0.4);
+}
+
+/* Targeted the MuiPaper-root within .user-management-container for stronger specificity */
+.user-management-container .MuiPaper-root.MuiTableContainer-root {
+  background-color: #282c3f !important;
+  /* Darker table container background */
+}
+
+.user-list table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  font-family: "Poppins", sans-serif;
+  /* Background color handled by .MuiTableContainer-root.MuiPaper-root now */
+  border-radius: 8px;
+  /* Rounded corners for the table */
+  overflow: hidden;
+  /* Ensures border-radius is applied to content */
+}
+
+.user-list th,
+.user-list td {
+  border: 1px solid #3a3f57;
+  /* Darker border for table cells */
+  padding: 12px 15px;
+  text-align: left;
+  font-family: "Poppins", sans-serif;
+  color: #e0e0e0;
+  /* Light text for table content */
+}
+
+.user-list th {
+  background-color: #34384d;
+  /* Darker header background */
+  font-weight: 600;
+  color: #bb86fc;
+  /* Purple for header text */
+  text-transform: uppercase;
+  font-size: 0.9em;
+}
+
+.user-list tr:nth-child(even) {
+  background-color: #2e3247;
+  /* Slightly different shade for even rows */
+}
+
+.user-list tr:hover {
+  background-color: #3f445f;
+  /* Lighter shade on hover for rows */
+  transition: background 0.2s;
+}
+
+.action-button {
+  padding: 8px 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-right: 8px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  font-size: 0.9em;
+  font-family: "Poppins", sans-serif;
+  color: white;
+  /* Ensure text is white for action buttons */
+}
+
+.action-button.edit {
+  background-color: #bb86fc;
+  /* Purple for edit */
+}
+
+.action-button.edit:hover {
+  background-color: #9c6ad6;
+  /* Darker purple on hover */
+  transform: translateY(-1px);
+}
+
+.action-button.delete {
+  background-color: #cf6679;
+  /* Reddish for delete */
+}
+
+.action-button.delete:hover {
+  background-color: #b04e60;
+  /* Darker reddish on hover */
+  transform: translateY(-1px);
+}
+
+/* Modal Styling */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  /* Darker overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal-content {
+  background-color: #282c3f;
+  /* Dark modal background */
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.4);
+  /* Stronger shadow */
+  width: 100%;
+  max-width: 600px;
+  box-sizing: border-box;
+  position: relative;
+  max-height: 90vh;
+  overflow-y: auto;
+  color: #f0f0f0;
+  /* Light text for modal content */
+}
+
+.modal-content h3 {
+  margin-top: 0;
+  margin-bottom: 25px;
+  color: #bb86fc;
+  /* Purple for modal titles */
+  font-size: 1.6em;
+  border-bottom: 1px solid #5a5a5a;
+  /* Lighter border */
+  padding-bottom: 15px;
+}
+
+.modal-content .form-group {
+  margin-bottom: 18px;
+  text-align: left;
+}
+
+.modal-content .form-group label {
+  display: block;
+  margin-bottom: 8px;
+  color: #e0e0e0;
+  /* Light label text */
+  font-weight: 600;
+}
+
+.modal-content .form-group input[type="text"],
+.modal-content .form-group input[type="email"],
+.modal-content .form-group input[type="password"] {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #4a4e69;
+  /* Darker border for inputs */
+  border-radius: 8px;
+  font-size: 1em;
+  box-sizing: border-box;
+  background-color: #3f445f;
+  /* Darker input background */
+  color: #f0f0f0;
+  /* Light text for inputs */
+}
+
+/* Placeholder color for dark inputs */
+.modal-content .form-group input[type="text"]::placeholder,
+.modal-content .form-group input[type="email"]::placeholder,
+.modal-content .form-group input[type="password"]::placeholder {
+  color: #b0b0b0;
+}
+
+
+.checkbox-label {
+  display: inline-flex;
+  align-items: center;
+  margin-right: 15px;
+  margin-bottom: 10px;
+  font-size: 0.95em;
+  color: #e0e0e0;
+  /* Light text for checkboxes */
+  cursor: pointer;
+}
+
+.checkbox-label input[type="checkbox"] {
+  margin-right: 8px;
+  transform: scale(1.2);
+  /* Slightly larger checkbox */
+}
+
+/* Remove outline for checkboxes in modal popups */
+.checkbox-label input[type="checkbox"]:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Remove border/outline for the label when checkbox is focused */
+.checkbox-label:focus-within {
+  outline: none !important;
+  border: none !important;
+  box-shadow: none !important;
+}
+
+.modal-actions {
+  margin-top: 30px;
+  text-align: right;
+  border-top: 1px solid #5a5a5a;
+  /* Lighter border for actions section */
+  padding-top: 20px;
+}
+
+.modal-actions .button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 1em;
+  margin-left: 10px;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  color: white;
+  /* Ensure text is white for modal buttons */
+}
+
+.modal-actions .button.primary {
+  background-color: #bb86fc;
+  /* Purple for primary action */
+}
+
+.modal-actions .button.primary:hover {
+  background-color: #9c6ad6;
+  /* Darker purple on hover */
+  transform: translateY(-1px);
+}
+
+.modal-actions .button.secondary {
+  background-color: #4a4e69;
+  /* Dark gray for secondary action */
+}
+
+.modal-actions .button.secondary:hover {
+  background-color: #3f445f;
+  /* Darker gray on hover */
+  transform: translateY(-1px);
+}
+
+/* Modal animation */
+@keyframes modalIn {
+  from {
+    transform: translateY(-30px) scale(0.98);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateY(0) scale(1);
+    opacity: 1;
+  }
+}
+
+.animate-modal {
+  animation: modalIn 0.25s cubic-bezier(.4, 0, .2, 1);
+}
+
+.loading-spinner {
+  border: 4px solid #3f445f;
+  /* Darker grey */
+  border-top: 4px solid #bb86fc;
+  /* Purple */
+  border-radius: 50%;
+  width: 30px;
+  height: 30px;
+  animation: spin 1s linear infinite;
+  margin: 50px auto;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Fade in for messages */
+.app-message {
+  animation: fadeIn 0.4s;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+/* Responsive adjustments for tables */
+@media (max-width: 1024px) {
+  .user-list table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .user-list thead,
+  .user-list tbody,
+  .user-list th,
+  .user-list td,
+  .user-list tr {
+    display: block;
+  }
+
+  .user-list th {
+    text-align: right;
+    padding-right: 20px;
+  }
+
+  .user-list td {
+    position: relative;
+    padding-left: 50%;
+    /* Adjust as needed for label */
+    text-align: right;
+  }
+
+  .user-list td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    width: 45%;
+    padding-left: 15px;
+    font-weight: bold;
+    text-align: left;
+    color: #bb86fc;
+    /* Ensure labels are visible */
+  }
+}
+
+@media (max-width: 600px) {
+  .modal-content {
+    margin: 15px;
+    padding: 20px;
+  }
+
+  .modal-content h3 {
+    font-size: 1.4em;
+  }
+
+  .modal-actions {
+    text-align: center;
+  }
+
+  .modal-actions .button {
+    width: 100%;
+    margin-left: 0;
+    margin-bottom: 10px;
+  }
+}
+
+/* Modern close button for modal */
+.modal-close {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  background: none;
+  border: none;
+  font-size: 2rem;
+  color: #e0e0e0;
+  /* Light color for close button */
+  cursor: pointer;
+  transition: color 0.2s;
+  z-index: 10;
+}
+
+.modal-close:hover {
+  color: #bb86fc;
+  /* Purple on hover */
+}
+
+/* Field-level error styling */
+.field-error {
+  color: #cf6679;
+  /* Reddish for errors */
+  font-size: 0.95em;
+  margin-top: 4px;
+  display: block;
+  animation: fadeIn 0.3s;
+}/* Modal overlay click: pointer cursor */
+.modal-overlay {
+  cursor: pointer;
+}
+
+.modal-content {
+  cursor: auto;
+}
+
+/* Focus ring for accessibility */
+input[type="text"]:focus,
+input[type="email"]:focus,
+input[type="password"]:focus,
+button:focus,
+.modal-content:focus {
+  outline: 2px solid #03dac6;
+  /* Teal focus ring */
+  outline-offset: 2px;
+}
+
+/* Remove for checkboxes */
+input[type="checkbox"]:focus {
+  outline: none !important;
+  box-shadow: none !important;
+}
+

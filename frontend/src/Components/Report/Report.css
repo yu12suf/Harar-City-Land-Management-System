@@ -1,0 +1,316 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins&display=swap");
+
+body {
+  margin: 0;
+  background-color: #1e2439;
+  /* Ensure body background matches app */
+  /* Initially, no overflow or padding-right is forced here. Managed by JS/modal-active */
+}
+
+/* Class added to body when modal is active to prevent scrolling and compensate for scrollbar */
+body.modal-active {
+  overflow: hidden !important;
+  /* Use a CSS custom property for scrollbar width, set by JavaScript */
+  padding-right: 0 !important;
+}
+
+.app {
+  font-family: "Poppins", sans-serif;
+  background-color: #1e2439;
+  padding: 40px 20px;
+  max-width: 1200px;
+  /* Increased max-width for better card display */
+  margin: 0 auto;
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  color: #e0e0e0;
+  min-height: 100vh;
+  /* Ensure app takes full height */
+}
+
+.app h1 {
+  text-align: center;
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: #e0e0e0;
+  margin-bottom: 40px;
+  text-shadow: 0 2px 5px rgba(0, 0, 0, 0.3);
+}
+
+/* Container for all report cards */
+.report-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 25px;
+  /* Increased gap between cards */
+  justify-content: center;
+  /* Center cards horizontally */
+  padding-bottom: 40px;
+  /* Add padding at the bottom */
+}
+
+/* Ensures column layout on smaller screens for consistency */
+.report-container.column-layout {
+  flex-direction: column;
+  align-items: center;
+  /* Center items in column layout */
+}
+
+/* Individual report item card */
+.report-item {
+  background-color: #2a344d;
+  /* Darker background for card */
+  border-radius: 12px;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+  /* Stronger shadow */
+  transition: all 0.3s ease-in-out;
+  cursor: pointer;
+  overflow: hidden;
+  /* Ensures content transition is smooth */
+  width: 100%;
+  /* Changed to 100% to take full available width */
+  max-width: 1160px;
+  /* Increased max-width to align with app's inner content area (1200px - 2*20px padding) */
+  border: 1px solid #4a5468;
+  /* Subtle border */
+}
+
+.report-item:hover {
+  transform: translateY(-5px);
+  /* Lift effect on hover */
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.4);
+  /* More pronounced shadow on hover */
+}
+
+.report-item.open {
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5), 0 0 0 3px #69f0ae;
+  /* Green highlight when open */
+}
+
+/* Header of each report card */
+.report-header {
+  display: flex;
+  align-items: center;
+  padding: 20px;
+  /* Consistent padding */
+  background-color: #3a414e;
+  /* Slightly different background for header */
+  border-bottom: 1px solid #4a5468;
+  /* Separator */
+  justify-content: space-between;
+  /* Space out title group and toggle */
+}
+
+.report-title-group {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  /* Allow it to take available space */
+}
+
+.report-icon {
+  margin-right: 15px;
+  /* Space between icon and title */
+  color: #69f0ae;
+  /* Accent color for icon */
+  font-size: 1.8rem;
+  /* Larger icon */
+}
+
+.report-title {
+  font-size: 1.2rem;
+  /* Larger font for title */
+  font-weight: 600;
+  margin: 0;
+  color: #e0e0e0;
+  /* Light text */
+  flex-grow: 1;
+  /* Allow title to take remaining space */
+  text-align: left;
+  /* Ensure title is left-aligned */
+}
+
+.report-kebele {
+  background-color: #4a676c;
+  /* Accent background for kebele */
+  color: #fff;
+  padding: 5px 12px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin-left: 15px;
+  /* Space from title */
+  white-space: nowrap;
+  /* Prevent wrapping */
+}
+
+.toggle-icon {
+  font-size: 1.5rem;
+  /* Larger toggle icon */
+  margin-left: 20px;
+  /* Space from kebele/title */
+  transition: transform 0.3s ease;
+  color: #a7aebb;
+  /* Subtle color */
+}
+
+.report-item.open .toggle-icon {
+  transform: rotate(180deg);
+  /* Rotate when open */
+}
+
+/* Content area that expands/collapses */
+.report-content {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s ease-out, padding 0.5s ease-out;
+  padding: 0 20px;
+  /* Horizontal padding always, vertical only when open */
+}
+
+.report-content.open {
+  max-height: 1000px;
+  /* Sufficiently large value for content to expand */
+  padding: 20px;
+  /* Vertical padding when open */
+  transition: max-height 0.7s ease-in-out, padding 0.7s ease-in-out;
+}
+
+/* Individual report components inside the content area (Report1, Report2, etc.) */
+.report1-container,
+.report2-container,
+.report3-container,
+.report4-container,
+.report5-container,
+.report6-container {
+  background-color: #1e2439;
+  /* Inherit or specify a slightly different background if needed */
+  color: #e0e0e0;
+  padding: 20px;
+  /* Compact padding */
+  max-width: 100%;
+  /* Ensured these also take full width */
+  /* Removed fixed max-width, allowing them to expand */
+  margin: 0 auto;
+  /* Center the content if it doesn't take full width */
+  border-radius: 12px;
+  box-shadow: none;
+  /* No shadow, as parent .report-content has shadow */
+  transition: none;
+  /* No additional transition */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Center items in column layout */
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 900px) {
+  /* No changes needed here as default is now column layout */
+}
+
+@media (max-width: 768px) {
+  .app {
+    padding: 20px 10px;
+  }
+
+  .report-button {
+    padding: 15px;
+    font-size: 1.1rem;
+  }
+
+  .report-item {
+    max-width: 95%;
+    /* Adjust max-width for smaller screens */
+  }
+
+  .report-title {
+    font-size: 1.1rem;
+    /* Smaller title on mobile */
+  }
+
+  .report-icon {
+    font-size: 1.5rem;
+    /* Smaller icon on mobile */
+  }
+}
+
+/* Modal content for specific reports (like Report1) */
+.modal-1-content {
+  background: #2c3249;
+  padding: 30px;
+  width: 90%;
+  /* Changed to a percentage for better responsiveness */
+  max-width: 1000px;
+  /* Increased max-width for larger screens */
+  min-width: 400px;
+  /* Increased min-width to ensure it's not too small */
+  border-radius: 12px;
+  position: relative;
+  overflow-y: auto;
+  max-height: 90vh;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  z-index: 1001;
+  color: #e0e0e0;
+  border: 1px solid #4a5468;
+  overscroll-behavior: contain;
+}
+
+/* Ensure the general modal-content also applies to other reports if they use the same class */
+.modal-content {
+  background: #2c3249;
+  padding: 30px;
+  width: 90%;
+  /* Changed to a percentage for better responsiveness */
+  max-width: 1000px;
+  /* Increased max-width for larger screens */
+  min-width: 400px;
+  /* Increased min-width to ensure it's not too small */
+  border-radius: 12px;
+  position: relative;
+  overflow-y: auto;
+  max-height: 90vh;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  z-index: 1001;
+  color: #e0e0e0;
+  border: 1px solid #4a5468;
+}
+
+/* Modal overlay styles */
+.modal-overlay {
+  /* Prevent scroll and layout shift */
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background-color: rgba(0, 0, 0, 0.7);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  /* Prevent vibration by not toggling padding */
+}
+
+/* Responsive adjustments for modals on smaller screens */
+@media (max-width: 768px) {
+  .modal-1-content,
+  .modal-content {
+    width: 95%;
+    min-width: unset;
+    /* Remove min-width on very small screens if it causes overflow */
+    padding: 20px;
+  }
+}

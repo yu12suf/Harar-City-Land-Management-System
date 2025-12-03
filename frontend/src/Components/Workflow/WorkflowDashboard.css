@@ -1,0 +1,469 @@
+/* WorkflowDashboard.css */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+.workflow-dashboard-container {
+  padding: 20px;
+  border-radius: 18px;
+  background: linear-gradient(135deg, #23243a 0%, #2d3146 100%);
+  box-shadow: 0 4px 32px rgba(0, 0, 0, 0.18);
+}
+
+.workflow-dashboard-container h2,
+.workflow-dashboard-container h3,
+.workflow-dashboard-container h4 {
+  color: #fff;
+}
+
+.metric-card {
+  background: #181a29;
+  border-radius: 14px;
+  padding: 24px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.18);
+  border: 1px solid #23243a;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+  height: 100%;
+}
+
+.metric-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.metric-card .metric-icon {
+  font-size: 2.5em;
+  margin-bottom: 16px;
+}
+
+.metric-card .metric-title {
+  color: #b0b8c9;
+  font-size: 0.9em;
+  font-weight: 600;
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-family: "Poppins", sans-serif;
+}
+
+.metric-card .metric-value {
+  font-size: 2.5em;
+  font-weight: 700;
+  color: #fff;
+  font-family: "Poppins", sans-serif;
+}
+
+.metric-card .metric-value.success {
+  color: #4caf50;
+}
+
+.metric-card .metric-value.warning {
+  color: #ff9800;
+}
+
+.metric-card .metric-value.info {
+  color: #2196f3;
+}
+
+.metric-card .metric-value.error {
+  color: #f44336;
+}
+
+.overdue-section {
+  background: #23243a;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+  border: 1px solid #2d3146;
+  margin-bottom: 24px;
+}
+
+.overdue-section h3 {
+  color: #333;
+  margin-bottom: 16px;
+  font-size: 1.4em;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.overdue-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 16px;
+  font-family: "Poppins", sans-serif;
+  background: #181a29;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.1);
+  color: #fff;
+}
+
+.overdue-table th,
+.overdue-table td {
+  border: 1px solid #e0e0e0;
+  padding: 12px 16px;
+  text-align: left;
+  font-family: "Poppins", sans-serif;
+}
+
+.overdue-table th {
+  background: linear-gradient(135deg, #23243a, #2d3146);
+  font-weight: 600;
+  color: #b0b8c9;
+  text-transform: uppercase;
+  font-size: 0.85em;
+  letter-spacing: 0.5px;
+}
+
+.overdue-table tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.overdue-table tr:hover {
+  background-color: #fff3e0;
+  transition: background 0.2s ease;
+}
+
+.overdue-row {
+  background-color: #fff3e0 !important;
+}
+
+.overdue-row:hover {
+  background-color: #ffe0b2 !important;
+}
+
+/* Status Chips */
+.status-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 12px;
+  border-radius: 16px;
+  font-size: 0.8em;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.status-chip.success {
+  background: linear-gradient(135deg, #d4edda, #c3e6cb);
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.status-chip.warning {
+  background: linear-gradient(135deg, #fff3cd, #ffeaa7);
+  color: #856404;
+  border: 1px solid #ffeaa7;
+}
+
+.status-chip.info {
+  background: linear-gradient(135deg, #d1ecf1, #bee5eb);
+  color: #0c5460;
+  border: 1px solid #bee5eb;
+}
+
+.status-chip.error {
+  background: linear-gradient(135deg, #f8d7da, #f5c6cb);
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/* Department Info */
+.department-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.department-icon {
+  color: #666;
+  font-size: 1.2em;
+}
+
+.editor-info {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.editor-icon {
+  color: #666;
+  font-size: 1.2em;
+}
+
+/* Overdue Indicator */
+.overdue-indicator {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 0.75em;
+  font-weight: 600;
+}
+
+.overdue-indicator.overdue {
+  background: #f44336;
+  color: white;
+}
+
+.overdue-indicator.ontime {
+  background: #4caf50;
+  color: white;
+}
+
+/* No Overdue Files State */
+.no-overdue-state {
+  text-align: center;
+  padding: 40px 20px;
+  background: #181a29;
+  color: #fff;
+}
+
+.no-overdue-state .success-icon {
+  font-size: 4em;
+  color: #4caf50;
+  margin-bottom: 16px;
+}
+
+.no-overdue-state h4 {
+  color: #4caf50;
+  font-size: 1.5em;
+  font-weight: 600;
+  margin-bottom: 8px;
+  font-family: "Poppins", sans-serif;
+}
+
+.no-overdue-state p {
+  color: #666;
+  font-size: 1em;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Department Performance */
+.department-performance {
+  background: #23243a;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  border: 1px solid #2d3146;
+}
+
+.department-performance h3 {
+  color: #333;
+  margin-bottom: 20px;
+  font-size: 1.4em;
+  font-weight: 600;
+  font-family: "Poppins", sans-serif;
+}
+
+.dept-card {
+  background: #181a29;
+  border: 1px solid #23243a;
+  border-radius: 8px;
+  padding: 16px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.dept-card:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.dept-card h4 {
+  color: #333;
+  font-size: 1.1em;
+  font-weight: 600;
+  margin-bottom: 12px;
+  font-family: "Poppins", sans-serif;
+}
+
+.dept-stats {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.dept-stats span {
+  color: #666;
+  font-size: 0.9em;
+  font-family: "Poppins", sans-serif;
+}
+
+.dept-completion {
+  margin-top: 8px;
+}
+
+.dept-completion span {
+  color: #666;
+  font-size: 0.9em;
+  font-family: "Poppins", sans-serif;
+}
+
+/* Refresh Button */
+.refresh-button {
+  background: #007bff;
+  color: white;
+  border: none;
+  border-radius: 50%;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.refresh-button:hover {
+  background: #0056b3;
+  transform: scale(1.1);
+}
+
+/* Loading States */
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.loading-spinner {
+  color: #007bff;
+}
+
+/* Message Animations */
+.message-animation {
+  animation: slideInDown 0.3s ease-out;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .workflow-dashboard-container {
+    padding: 16px;
+  }
+
+  .metric-card {
+    padding: 20px;
+  }
+
+  .metric-card .metric-value {
+    font-size: 2em;
+  }
+
+  .overdue-table {
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .overdue-table thead,
+  .overdue-table tbody,
+  .overdue-table th,
+  .overdue-table td,
+  .overdue-table tr {
+    display: block;
+  }
+
+  .overdue-table th {
+    text-align: right;
+    padding-right: 20px;
+  }
+
+  .overdue-table td {
+    position: relative;
+    padding-left: 50%;
+    text-align: right;
+  }
+
+  .overdue-table td::before {
+    content: attr(data-label);
+    position: absolute;
+    left: 0;
+    width: 45%;
+    padding-left: 15px;
+    font-weight: bold;
+    text-align: left;
+  }
+
+  .department-performance {
+    padding: 20px;
+  }
+
+  .dept-card {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .workflow-dashboard-container h2 {
+    font-size: 1.5em;
+  }
+
+  .metric-card {
+    padding: 16px;
+  }
+
+  .metric-card .metric-value {
+    font-size: 1.8em;
+  }
+
+  .overdue-table th,
+  .overdue-table td {
+    padding: 8px 12px;
+    font-size: 0.9em;
+  }
+
+  .no-overdue-state .success-icon {
+    font-size: 3em;
+  }
+
+  .no-overdue-state h4 {
+    font-size: 1.3em;
+  }
+}
+
+/* Focus States for Accessibility */
+.refresh-button:focus {
+  outline: 2px solid #007bff;
+  outline-offset: 2px;
+}
+
+/* Animation for metric updates */
+.metric-update-animation {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Alert override for dark bg */
+.MuiAlert-root,
+.MuiAlert-standardWarning {
+  background: #23243a !important;
+  color: #ffe082 !important;
+  border: 1.5px solid #ffd54f !important;
+}

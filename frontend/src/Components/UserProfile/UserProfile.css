@@ -1,0 +1,463 @@
+/* UserProfile.css */
+@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap");
+
+/* Global body styling for a dark background */
+body {
+  background-color: #121212;
+  /* Very dark background for the entire page */
+  color: #f0f0f0;
+  /* Default light text color for body content */
+}
+
+.user-profile-container {
+  font-family: "Inter", sans-serif;
+  padding: 20px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  /* Modern dark gradient */
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  /* Stronger shadow for dark theme */
+  color: #f0f0f0;
+  /* Light text for dark background */
+}
+
+.user-profile-container h4 {
+  color: #bb86fc;
+  /* A modern purple for titles */
+  margin-bottom: 25px;
+  font-size: 2em;
+  border-bottom: 2px solid #5a5a5a;
+  /* Lighter border for dark theme */
+  padding-bottom: 15px;
+  font-family: "Poppins", sans-serif;
+}
+
+.profile-avatar {
+  transition: transform 0.2s ease;
+  border: 3px solid #bb86fc;
+  /* Purple border for avatar */
+  box-shadow: 0 4px 15px rgba(187, 134, 252, 0.3);
+  /* Purple shadow */
+}
+
+.profile-avatar:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 20px rgba(187, 134, 252, 0.4);
+}
+
+.profile-picture-upload {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-picture-upload input[type="file"] {
+  position: absolute;
+  opacity: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+}
+
+.profile-picture-upload:hover .upload-overlay {
+  opacity: 1;
+}
+
+.upload-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  /* Darker overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+  border-radius: 50%;
+  color: #03dac6;
+  /* Teal icon color */
+}
+
+.read-only-section {
+  background: #282c3f;
+  /* Dark background for read-only section */
+  border: 1px solid #3a3f57;
+  /* Darker border */
+  border-radius: 8px;
+  padding: 16px;
+  color: #e0e0e0;
+  /* Light text */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  /* Subtle shadow */
+}
+
+.read-only-section h6 {
+  color: #03dac6;
+  /* Teal for titles */
+  font-weight: 600;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #5a5a5a;
+  /* Lighter border for dark theme */
+  padding-bottom: 8px;
+}
+
+.read-only-field {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 0;
+}
+
+.read-only-field .MuiSvgIcon-root {
+  color: #bb86fc;
+  /* Purple icon */
+}
+
+.read-only-field .field-label {
+  color: #b0b0b0;
+  /* Lighter gray for labels */
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.read-only-field .field-value {
+  color: #f0f0f0;
+  /* Light text for values */
+  font-weight: 600;
+  font-size: 0.875rem;
+}
+
+.editable-section {
+  background: #282c3f;
+  /* Dark background for editable section */
+  border: 1px solid #3a3f57;
+  /* Darker border */
+  border-radius: 8px;
+  padding: 20px;
+  color: #e0e0e0;
+  /* Light text */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  /* Subtle shadow */
+}
+
+.editable-section h6 {
+  color: #03dac6;
+  /* Teal for titles */
+  font-weight: 600;
+  margin-bottom: 16px;
+  border-bottom: 2px solid #5a5a5a;
+  /* Lighter border for dark theme */
+  padding-bottom: 8px;
+}
+
+.action-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.action-buttons .MuiButton-root {
+  text-transform: none;
+  font-weight: 600;
+  border-radius: 8px;
+  padding: 8px 24px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  /* Subtle shadow for buttons */
+}
+
+.action-buttons .MuiButton-root.MuiButton-containedPrimary {
+  background-color: #bb86fc;
+  /* Purple for primary contained button */
+  color: #1a1a2e;
+  /* Dark text */
+}
+
+.action-buttons .MuiButton-root.MuiButton-containedPrimary:hover {
+  background-color: #9c6ad6;
+  /* Darker purple on hover */
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.action-buttons .MuiButton-root.MuiButton-outlined {
+  border-color: #bb86fc;
+  /* Purple border for outlined button */
+  color: #bb86fc;
+  /* Purple text */
+}
+
+.action-buttons .MuiButton-root.MuiButton-outlined:hover {
+  background-color: rgba(187, 134, 252, 0.1);
+  /* Light purple background on hover */
+  transform: translateY(-1px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+}
+
+.profile-stats {
+  background: #282c3f;
+  /* Dark background for stats card */
+  border: 1px solid #3a3f57;
+  /* Darker border */
+  border-radius: 8px;
+  color: #e0e0e0;
+  /* Light text */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+  /* Subtle shadow */
+}
+
+.profile-stats h6 {
+  color: #03dac6;
+  /* Teal for titles */
+  font-weight: 600;
+  margin-bottom: 20px;
+  border-bottom: 2px solid #5a5a5a;
+  /* Lighter border for dark theme */
+  padding-bottom: 12px;
+}
+
+.stat-item {
+  text-align: center;
+  padding: 16px;
+}
+
+.stat-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #bb86fc;
+  /* Purple for stat values */
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  color: #b0b0b0;
+  /* Lighter gray for stat labels */
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.user-groups {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.user-groups .MuiChip-root {
+  font-size: 0.75rem;
+  font-weight: 600;
+  border-radius: 16px;
+  color: #1a1a2e;
+  /* Dark text for chips */
+}
+
+.user-groups .MuiChip-root.MuiChip-colorPrimary {
+  background: linear-gradient(135deg, #bb86fc 0%, #03dac6 100%);
+  /* Purple-teal gradient */
+}
+
+.user-groups .MuiChip-root.MuiChip-colorDefault {
+  background-color: #4a4e69;
+  /* Dark gray for default chips */
+  color: #f0f0f0;
+  /* Light text for default chips */
+}
+
+.display-name-preview {
+  background: #3f445f;
+  /* Dark background for preview */
+  border: 1px solid #4a4e69;
+  /* Darker border */
+  border-radius: 6px;
+  padding: 12px;
+  margin-top: 8px;
+  color: #e0e0e0;
+  /* Light text */
+}
+
+.display-name-preview .preview-label {
+  color: #b0b0b0;
+  /* Lighter gray for labels */
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 4px;
+}
+
+.display-name-preview .preview-value {
+  color: #f0f0f0;
+  /* Light text for values */
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .user-profile-container {
+    padding: 16px;
+  }
+
+  .action-buttons {
+    flex-direction: column;
+  }
+
+  .action-buttons .MuiButton-root {
+    width: 100%;
+  }
+
+  .stat-item {
+    padding: 12px;
+  }
+
+  .stat-value {
+    font-size: 1.25rem;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .read-only-section,
+  .editable-section {
+    padding: 12px;
+  }
+
+  .profile-stats {
+    padding: 12px;
+  }
+
+  .stat-item {
+    padding: 8px;
+  }
+
+  .stat-value {
+    font-size: 1rem;
+  }
+}
+
+/* Animation for profile updates */
+.profile-update-animation {
+  animation: fadeInUp 0.3s ease-out;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Loading states */
+.profile-loading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 400px;
+}
+
+.profile-loading .MuiCircularProgress-root {
+  color: #bb86fc;
+  /* Purple spinner */
+}
+
+/* Success/Error message animations */
+.message-animation {
+  animation: slideInDown 0.3s ease-out;
+}
+
+@keyframes slideInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* File upload styling */
+.file-upload-area {
+  border: 2px dashed #4a4e69;
+  /* Darker dashed border */
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+  transition: border-color 0.2s ease;
+  cursor: pointer;
+  color: #e0e0e0;
+  /* Light text for file upload area */
+}
+
+.file-upload-area:hover {
+  border-color: #bb86fc;
+  /* Purple on hover */
+  background-color: #34384d;
+  /* Darker background on hover */
+}
+
+.file-upload-area.dragover {
+  border-color: #bb86fc;
+  background-color: #34384d;
+}
+
+/* Profile picture preview */
+.profile-picture-preview {
+  position: relative;
+  display: inline-block;
+}
+
+.profile-picture-preview img {
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #1a1a2e;
+  /* Dark border around image */
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+  /* Darker shadow */
+}
+
+/* Government-style color scheme - ADJUSTED FOR DARK THEME */
+.gov-primary {
+  color: #bb86fc;
+  /* Purple */
+}
+
+.gov-secondary {
+  color: #b0b0b0;
+  /* Lighter gray */
+}
+
+.gov-success {
+  color: #69f0ae;
+  /* Lighter green */
+}
+
+.gov-warning {
+  color: #ffab40;
+  /* Lighter orange */
+}
+
+.gov-danger {
+  color: #ff8a80;
+  /* Lighter red */
+}
+
+.gov-light {
+  color: #f0f0f0;
+  /* Light gray */
+}
+
+.gov-dark {
+  color: #1a1a2e;
+  /* Very dark for contrast */
+}

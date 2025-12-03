@@ -1,0 +1,996 @@
+/* Modern Design System (Dark Theme) */
+:root {
+  /* Colors */
+  --edit-primary: #58a6ff;
+  /* Lighter blue for dark theme */
+  --edit-primary-dark: #3f7ec2;
+  --edit-primary-light: #263c5a;
+  /* Darker light blue for background contrast */
+  --edit-success: #34d399;
+  /* Green for success */
+  --edit-error: #ef4444;
+  /* Red for error */
+  --edit-warning: #facc15;
+  /* Yellow for warning */
+  --edit-text-primary: #e0e0e0;
+  /* Light text for dark background */
+  --edit-text-secondary: #a0a0a0;
+  /* Slightly darker light text */
+  --edit-background: #161B2E;
+  /* User-requested dark background */
+  --edit-background-alt: #1F2A40;
+  /* Slightly lighter dark background for sections */
+  --edit-border: #3A475A;
+  /* Darker border for definition */
+
+  /* Typography */
+  --edit-font-family: "Inter", "Noto Sans Ethiopic", system-ui, -apple-system,
+    sans-serif;
+  --edit-font-size-sm: 0.875rem;
+  --edit-font-size-base: 1rem;
+  --edit-font-size-lg: 1.125rem;
+  --edit-font-size-xl: 1.25rem;
+  --edit-font-size-2xl: 1.5rem;
+
+  /* Spacing */
+  --edit-spacing-1: 0.25rem;
+  --edit-spacing-2: 0.5rem;
+  --edit-spacing-3: 0.75rem;
+  --edit-spacing-4: 1rem;
+  --edit-spacing-6: 1.5rem;
+  --edit-spacing-8: 2rem;
+
+  /* Border Radius */
+  --edit-radius-sm: 0.25rem;
+  --edit-radius-md: 0.375rem;
+  --edit-radius-lg: 0.5rem;
+
+  /* Shadows */
+  --edit-shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.3);
+  --edit-shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --edit-shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.5);
+
+  /* Transitions */
+  --edit-transition: all 0.2s ease-in-out;
+}
+
+/* Base Page Styling */
+.edit-file-page {
+  min-height: 100vh;
+  background: var(--edit-background);
+  /* Apply dark background */
+  font-family: var(--edit-font-family);
+  padding: 2rem 0;
+  color: var(--edit-text-primary);
+  /* Default text color */
+}
+
+/* Main Container */
+.edit-file-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+}
+
+/* Header Styles */
+.edit-file-header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.edit-file-header h1 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  color: var(--edit-text-primary);
+  margin: 0;
+  background: linear-gradient(135deg, #e0e0e0 0%, #a0a0a0 100%);
+  /* Lighter gradient for text */
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Search Section */
+.edit-file-search-bar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  justify-content: center;
+  align-items: center;
+  background: var(--edit-background-alt);
+  /* Use slightly lighter dark for contrast */
+  padding: 1.5rem;
+  border-radius: 12px;
+  box-shadow: var(--edit-shadow-md);
+  /* Darker shadow */
+  border: 1px solid var(--edit-border);
+}
+
+.edit-file-search-bar input {
+  flex: 1;
+  max-width: 400px;
+  padding: 0.875rem 1.25rem;
+  border: 2px solid var(--edit-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: var(--edit-transition);
+  background: #2a354b;
+  /* Darker input background */
+  color: var(--edit-text-primary);
+  /* Light text for input */
+}
+
+.edit-file-search-bar input::placeholder {
+  color: var(--edit-text-secondary);
+  /* Placeholder color */
+}
+
+.edit-file-search-bar input:focus {
+  outline: none;
+  border-color: var(--edit-primary);
+  background: #1F2A40;
+  /* Slightly different background on focus */
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+  /* Lighter shadow for blue */
+}
+
+.edit-file-search-button {
+  padding: 0.875rem 2rem;
+  background: linear-gradient(135deg, var(--edit-primary) 0%, var(--edit-primary-dark) 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: var(--edit-transition);
+  box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
+  /* Lighter shadow for blue */
+}
+
+.edit-file-search-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(88, 166, 255, 0.4);
+}
+
+.edit-file-error-message {
+  color: var(--edit-error);
+  font-weight: 500;
+  font-size: 0.95rem;
+  margin-top: 0.5rem;
+  text-align: center;
+  background: rgba(239, 68, 68, 0.1);
+  /* Light red background for error */
+  padding: 0.75rem 1rem;
+  border-radius: 6px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  color: #ef4444;
+  /* Ensure text is red */
+}
+
+/* Record Details Section */
+.edit-file-record-details {
+  background: var(--edit-background-alt);
+  border-radius: 12px;
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--edit-shadow-md);
+  border: 1px solid var(--edit-border);
+}
+
+.edit-file-record-details h2 {
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--edit-text-primary);
+  margin: 0 0 2rem 0;
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--edit-border);
+}
+
+/* New styles for grouping */
+.form-group-section {
+  margin-bottom: 2.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 1px dashed var(--edit-border);
+  /* Subtle separator */
+}
+
+.form-group-section:last-child {
+  border-bottom: none;
+  /* No border for the last group */
+  margin-bottom: 0;
+  padding-bottom: 0;
+}
+
+.form-group-section h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--edit-primary);
+  /* Use primary color for group titles */
+  margin: 0 0 1.5rem 0;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--edit-border);
+  /* Underline for group title */
+}
+
+.form-group-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem 2rem;
+  /* Row gap, Column gap */
+}
+
+
+.edit-file-form-group {
+  margin-bottom: 0;
+  /* Remove individual margin-bottom as grid handles spacing */
+  position: relative;
+}
+
+.edit-file-form-group label {
+  display: block;
+  font-weight: 600;
+  color: var(--edit-text-secondary);
+  margin-bottom: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.edit-file-form-group input,
+.edit-file-form-group select {
+  width: 100%;
+  padding: 0.875rem 1rem;
+  border: 2px solid var(--edit-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: var(--edit-transition);
+  background: #2a354b;
+  /* Darker input background */
+  color: var(--edit-text-primary);
+  /* Light text for input */
+}
+
+.edit-file-form-group input:focus,
+.edit-file-form-group select:focus {
+  outline: none;
+  border-color: var(--edit-primary);
+  background: #1F2A40;
+  /* Slightly different background on focus */
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+}
+
+.edit-file-form-group input[readonly] {
+  background: #212C41;
+  /* Even darker for readonly */
+  color: var(--edit-text-secondary);
+  cursor: not-allowed;
+}
+
+/* Tabs */
+.edit-file-tabs {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2rem;
+  border-bottom: 2px solid var(--edit-border);
+  padding-bottom: 0.5rem;
+}
+
+.edit-file-tab-button {
+  padding: 0.75rem 1.5rem;
+  background: none;
+  border: none;
+  border-radius: var(--edit-radius-md) var(--edit-radius-md) 0 0;
+  font-size: var(--edit-font-size-base);
+  font-weight: 500;
+  color: var(--edit-text-secondary);
+  cursor: pointer;
+  transition: var(--edit-transition);
+  position: relative;
+}
+
+.edit-file-tab-button:hover {
+  color: var(--edit-primary);
+  background: var(--edit-primary-light);
+}
+
+.edit-file-tab-button.active {
+  color: var(--edit-primary);
+  font-weight: 600;
+}
+
+.edit-file-tab-button.active::after {
+  content: "";
+  position: absolute;
+  bottom: -0.5rem;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--edit-primary);
+  border-radius: 2px;
+}
+
+.edit-file-tab-content {
+  background: var(--edit-background-alt);
+  border-radius: var(--edit-radius-lg);
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+  box-shadow: var(--edit-shadow-md);
+  border: 1px solid var(--edit-border);
+}
+
+
+/* Files Section */
+
+
+.edit-file-files-section h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--edit-text-primary);
+  margin: 0 0 1.5rem 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--edit-border);
+}
+
+.edit-file-file-list {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  max-height: 400px;
+  /* Limit height for scroll */
+  overflow-y: auto;
+  padding-right: 10px;
+  /* Space for scrollbar */
+}
+
+.edit-file-file-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem 1.5rem;
+  border: 1px solid var(--edit-border);
+  border-radius: 8px;
+  margin-bottom: 0.75rem;
+  background: #2a354b;
+  /* Darker background for list items */
+  transition: var(--edit-transition);
+}
+
+.edit-file-file-item:hover {
+  background: #344059;
+  /* Slightly lighter on hover */
+  border-color: #4b5a74;
+  box-shadow: var(--edit-shadow-sm);
+}
+
+.edit-file-file-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex: 1;
+}
+
+.edit-file-file-icon {
+  font-size: 1.5rem;
+  color: var(--edit-primary);
+  /* Use primary color for icon */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  background: var(--edit-primary-light);
+  /* Lighter primary for icon background */
+  border-radius: 6px;
+}
+
+.edit-file-file-name {
+  font-weight: 500;
+  color: var(--edit-text-primary);
+  font-size: 0.95rem;
+  flex: 1;
+}
+
+.edit-file-file-category {
+  background: #4A5568;
+  /* Darker category badge */
+  color: #e0e0e0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.edit-file-file-actions {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+/* Professional Button Variants */
+.edit-file-action-btn {
+  padding: 0.625rem 1.25rem;
+  border: none;
+  border-radius: 6px;
+  font-weight: 500;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: var(--edit-transition);
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 80px;
+}
+
+.edit-file-action-btn-primary {
+  background: var(--edit-primary);
+  color: white;
+}
+
+.edit-file-action-btn-primary:hover {
+  background: var(--edit-primary-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
+}
+
+.edit-file-action-btn-secondary {
+  background: #3A475A;
+  /* Darker secondary button */
+  color: var(--edit-text-primary);
+  border: 1px solid #5A6D87;
+  cursor: pointer;
+}
+
+.edit-file-action-btn-secondary:hover {
+  background: #4B5A74;
+  border-color: #6B7A99;
+  transform: translateY(-1px);
+}
+
+.edit-file-action-btn-danger {
+  background: var(--edit-error);
+  color: white;
+}
+
+.edit-file-action-btn-danger:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+}
+
+.edit-file-action-btn input[type="file"] {
+  display: none;
+}
+
+/* Additional Files Section */
+.edit-file-additional-section {
+  background: #1F2A40;
+  /* Slightly lighter dark background for additional files section */
+  border-radius: 12px;
+  padding: 2rem;
+  margin-top: 2rem;
+  box-shadow: var(--edit-shadow-md);
+  border: 1px solid var(--edit-border);
+}
+
+.edit-file-additional-section h4 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--edit-text-primary);
+  margin: 0 0 1.5rem 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 2px solid var(--edit-border);
+}
+
+.edit-file-upload-form {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.edit-file-upload-form input[type="text"] {
+  flex: 1;
+  min-width: 200px;
+  padding: 0.75rem 1rem;
+  border: 2px solid var(--edit-border);
+  border-radius: 8px;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.2s;
+  background: #2a354b;
+  /* Darker input background */
+  color: var(--edit-text-primary);
+}
+
+.edit-file-upload-form input[type="text"]:focus {
+  outline: none;
+  border-color: var(--edit-primary);
+  background: #1F2A40;
+  box-shadow: 0 0 0 3px rgba(88, 166, 255, 0.2);
+}
+
+.edit-file-upload-form input[type="file"] {
+  padding: 0.75rem;
+  border: 2px dashed #5A6D87;
+  /* Lighter dashed border */
+  border-radius: 8px;
+  background: #2A354B;
+  /* Darker file input background */
+  cursor: pointer;
+  transition: all 0.2s;
+  color: var(--edit-text-secondary);
+  /* Text for file input */
+}
+
+.edit-file-upload-form input[type="file"]:hover {
+  border-color: var(--edit-primary);
+  background: var(--edit-primary-light);
+}
+
+.edit-file-add-btn {
+  padding: 0.75rem 1.5rem;
+  background: linear-gradient(135deg, var(--edit-success) 0%, #047857 100%);
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(52, 211, 153, 0.3);
+}
+
+.edit-file-add-btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(52, 211, 153, 0.4);
+}
+
+.edit-file-add-btn:disabled {
+  background: #4B5563;
+  /* Darker disabled background */
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+/* Save Button (Main form save) */
+.edit-file-save-btn {
+  display: block;
+  width: 100%;
+  max-width: 300px;
+  margin: 2rem auto 0;
+  padding: 1rem 2rem;
+  background: linear-gradient(135deg, var(--edit-primary) 0%, var(--edit-primary-dark) 100%);
+  /* Use primary color for main save */
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 1.1rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  box-shadow: 0 4px 12px rgba(88, 166, 255, 0.3);
+}
+
+.edit-file-save-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(88, 166, 255, 0.4);
+}
+
+/* Toast Notifications */
+.edit-file-toast {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 9999;
+  min-width: 250px;
+  max-width: 400px;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  /* Darker shadow */
+  animation: slideInRight 0.3s ease-out;
+  color: white;
+  /* Ensure toast text is white */
+}
+
+.edit-file-toast.success {
+  background: linear-gradient(135deg, var(--edit-success) 0%, #047857 100%);
+  border-left: 4px solid #047857;
+}
+
+.edit-file-toast.error {
+  background: linear-gradient(135deg, var(--edit-error) 0%, #b91c1c 100%);
+  border-left: 4px solid #b91c1c;
+}
+
+.toast-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+}
+
+.toast-message {
+  color: white;
+  /* Ensure text is white */
+  font-weight: 500;
+  font-size: 0.875rem;
+  line-height: 1.3;
+  flex: 1;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.toast-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1.25rem;
+  font-weight: 300;
+  cursor: pointer;
+  margin-left: 0.75rem;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+  line-height: 1;
+  flex-shrink: 0;
+}
+
+.toast-close:hover {
+  opacity: 1;
+}
+
+/* Error Messages for input fields (inline) */
+.edit-file-error-message {
+  color: var(--edit-error);
+  font-size: var(--edit-font-size-sm);
+  margin-top: 0.25rem;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  background-color: rgba(239, 68, 68, 0.1);
+  /* Light red background */
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  border: 1px solid rgba(239, 68, 68, 0.3);
+  max-width: 300px;
+  white-space: normal;
+  line-height: 1.4;
+  position: relative;
+}
+
+.edit-file-error-message::before {
+  content: "⚠";
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+@keyframes slideInRight {
+  from {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+
+  to {
+    transform: translateX(0);
+    opacity: 1;
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .edit-file-container {
+    padding: 0 1rem;
+  }
+
+  .edit-file-header h1 {
+    font-size: 2rem;
+  }
+
+  .edit-file-search-bar {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .edit-file-search-bar input {
+    max-width: none;
+  }
+
+  .edit-file-upload-form {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .edit-file-file-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.75rem;
+  }
+
+  .edit-file-file-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+
+  .edit-file-toast {
+    left: 1rem;
+    right: 1rem;
+    min-width: auto;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .edit-file-container {
+    padding: 0;
+    box-shadow: none;
+  }
+
+  .edit-file-search-bar,
+  .edit-file-file-actions,
+  .edit-file-toast {
+    display: none;
+  }
+
+  .edit-file-form-group {
+    break-inside: avoid;
+  }
+
+  .edit-file-form-group input {
+    border: 1px solid #000;
+  }
+}
+
+/* Loading Overlay */
+.edit-file-loading-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.6);
+  /* Slightly darker overlay */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9998;
+  backdrop-filter: blur(5px);
+  /* More blur */
+}
+
+.edit-file-loading-spinner {
+  background: #1F2A40;
+  /* Darker spinner background */
+  padding: 2.5rem 3rem;
+  border-radius: 16px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  /* Darker shadow */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+  min-width: 200px;
+  border: 1px solid #3A475A;
+  /* Darker border */
+}
+
+.edit-file-loading-spinner p {
+  margin: 0;
+  font-weight: 500;
+  color: var(--edit-text-primary);
+  /* Light text */
+  font-size: 1rem;
+  letter-spacing: 0.025em;
+}
+
+/* Modern Spinner */
+.spinner {
+  width: 40px;
+  height: 40px;
+  border: 3px solid #5A6D87;
+  /* Lighter border for spinner */
+  border-top: 3px solid var(--edit-primary);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+/* Upload Progress */
+.edit-file-upload-progress {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  background: #1F2A40;
+  /* Darker progress background */
+  padding: 1rem 1.5rem;
+  border-radius: 8px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+  border: 1px solid var(--edit-border);
+  z-index: 9997;
+  min-width: 200px;
+  color: var(--edit-text-secondary);
+  /* Text color for progress */
+}
+
+.edit-file-upload-progress-bar {
+  height: 6px;
+  background: #3A475A;
+  /* Darker bar track */
+  border-radius: 3px;
+  overflow: hidden;
+  margin-bottom: 0.5rem;
+}
+
+.edit-file-upload-progress-bar>div {
+  height: 100%;
+  background: linear-gradient(135deg, var(--edit-primary) 0%, var(--edit-primary-dark) 100%);
+  transition: width 0.3s ease;
+}
+
+/* Confirmation Modal Styles */
+.edit-file-modal-backdrop {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.7);
+  /* Even darker backdrop */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 10000;
+  backdrop-filter: blur(6px);
+  /* More blur */
+}
+
+.edit-file-confirmation-modal {
+  background: #1F2A40;
+  /* Darker modal background */
+  border-radius: 12px;
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+  max-width: 500px;
+  width: 90%;
+  overflow: hidden;
+  animation: modalSlideIn 0.3s ease-out;
+  border: 1px solid var(--edit-border);
+}
+
+.edit-file-confirmation-header {
+  padding: 1.5rem 2rem 1rem;
+  border-bottom: 1px solid var(--edit-border);
+}
+
+.edit-file-confirmation-header h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--edit-text-primary);
+}
+
+.edit-file-confirmation-body {
+  padding: 1.5rem 2rem;
+}
+
+.edit-file-confirmation-body p {
+  margin: 0;
+  color: var(--edit-text-secondary);
+  line-height: 1.6;
+  font-size: 1rem;
+}
+
+.edit-file-confirmation-actions {
+  display: flex;
+  gap: 1rem;
+  padding: 1rem 2rem 1.5rem;
+  justify-content: flex-end;
+  border-top: 1px solid var(--edit-border);
+  background: #2A354B;
+  /* Darker action background */
+}
+
+.edit-file-confirmation-btn {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: all 0.2s;
+  min-width: 100px;
+}
+
+.edit-file-confirmation-btn-secondary {
+  background: #3A475A;
+  /* Darker secondary button */
+  color: var(--edit-text-primary);
+  border: 1px solid #5A6D87;
+}
+
+.edit-file-confirmation-btn-secondary:hover {
+  background: #4B5A74;
+  border-color: #6B7A99;
+}
+
+.edit-file-confirmation-btn-danger {
+  background: var(--edit-error);
+  color: white;
+}
+
+.edit-file-confirmation-btn-danger:hover {
+  background: #b91c1c;
+  transform: translateY(-1px);
+}
+
+/* No Files State */
+.edit-file-no-files {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--edit-text-secondary);
+  font-size: 1.1rem;
+  background: #2A354B;
+  /* Darker background */
+  border: 2px dashed #5A6D87;
+  /* Darker dashed border */
+  border-radius: 8px;
+  margin: 1rem 0;
+}
+
+/* Responsive Design for Modal */
+@media (max-width: 768px) {
+  .edit-file-confirmation-modal {
+    width: 95%;
+    margin: 1rem;
+  }
+
+  .edit-file-confirmation-header,
+  .edit-file-confirmation-body,
+  .edit-file-confirmation-actions {
+    padding-left: 1.5rem;
+    padding-right: 1.5rem;
+  }
+
+  .edit-file-confirmation-actions {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .edit-file-confirmation-btn {
+    width: 100%;
+  }
+
+  .edit-file-file-item {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 1rem;
+  }
+
+  .edit-file-file-actions {
+    width: 100%;
+    justify-content: flex-start;
+  }
+}

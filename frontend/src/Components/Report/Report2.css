@@ -1,0 +1,357 @@
+@import url("https://fonts.googleapis.com/css2?family=Poppins&display=swap");
+
+/* Initial body styles, no forced scrollbar or padding */
+body {
+  margin: 0;
+  background-color: #1e2439;
+}
+
+/* Class added to body when modal is active to prevent scrolling */
+body.modal-active {
+  overflow: hidden;
+  /* padding-right will be handled by JS dynamically */
+}
+
+/* Root container for Report2, adjusted to match the compact, centered style */
+.report2-container {
+  font-family: "Poppins", sans-serif;
+  background-color: #1e2439;
+  color: #e0e0e0;
+  padding: 20px;
+  /* Compact padding */
+  width: 500px;
+  /* Specific width for compactness */
+  height: auto;
+  /* Allow height to adapt to content */
+  min-height: unset;
+  /* Remove minimum height constraint for compactness */
+  margin: 40px auto;
+  /* Centering the container itself */
+  border-radius: 12px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  transition: all 0.3s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* Center horizontally */
+  justify-content: flex-start;
+  /* Align content to the top, allowing it to take minimal vertical space */
+  box-sizing: border-box;
+  /* Include padding in width/height calculations */
+}
+
+/* Label for Report2, adjusted for centering */
+.report2-label {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #e0e0e0;
+  margin-bottom: 10px;
+  display: block;
+  text-align: center;
+  /* Center the text inside the label */
+  width: 100%;
+  /* Ensure label takes full width for centering effect */
+}
+
+/* Dropdown for Report2, adjusted for maximum width, padding, and centering */
+.report2-select {
+  width: 100%;
+  /* Take maximum available width within its container */
+  max-width: 400px;
+  /* Set a reasonable maximum width */
+  padding: 10px 50px 10px 20px;
+  /* Increased right padding to 50px for more space, left to 20px */
+  border: 2px solid #5a6b7e;
+  /* Slightly thicker and darker border */
+  border-radius: 8px;
+  /* More rounded corners */
+  background-color: #3a414e;
+  /* Darker background */
+  color: #e0e0e0;
+  /* Light text for select */
+  font-size: 1.05rem;
+  /* Slightly larger font */
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
+  /* Inner shadow for depth */
+  transition: all 0.3s ease;
+  appearance: none;
+  background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20256%20256%22%3E%3Cpath%20fill%3D%22%23e0e0e0%22%20d%3D%22M216%2C96H40a8%2C8%2C0%2C0%2C0-5.66%2C13.66l88%2C88a8%2C8%2C0%2C0%2C0%2C11.32%2C0l88-88A8%2C8%2C0%2C0%2C0%2C216%2C96Z%22%2F%3E%3C%2Fsvg%3E");
+  background-repeat: no-repeat;
+  background-position: right 18px center;
+  /* Moved arrow slightly more to the right */
+  background-size: 1.2em;
+  /* Slightly larger arrow */
+  margin-bottom: 20px;
+  text-align: center;
+  /* Center selected text */
+  text-align-last: center;
+  /* For consistent centering in some browsers */
+  box-sizing: border-box;
+  /* Include padding in width/height */
+}
+
+.report2-select option {
+  text-align: left;
+  /* Options in dropdown should remain left-aligned */
+}
+
+.report2-select:focus {
+  border-color: #69f0ae;
+  /* Greenish highlight on focus */
+  outline: none;
+  box-shadow: 0 0 8px rgba(105, 240, 174, 0.7);
+  /* Stronger focus shadow */
+}
+
+/* Buttons container for Report2, adjusted for centering */
+.report2-buttons {
+  display: flex;
+  gap: 15px;
+  margin-top: 10px;
+  justify-content: center;
+  /* Center the buttons */
+  width: 100%;
+  /* Ensure buttons container takes full width for centering */
+  flex-wrap: wrap;
+  /* Allow buttons to wrap if screen is too small */
+}
+
+/* Buttons for Report2, adjusted for consistent styling */
+.report2-buttons button {
+  flex: 1;
+  /* Allow buttons to grow and shrink evenly */
+  padding: 12px 25px;
+  /* Increased padding for larger touch area */
+  font-size: 1.05rem;
+  /* Slightly larger font */
+  font-weight: 700;
+  /* Bolder text */
+  background: linear-gradient(135deg, #4a676c, #3a5156);
+  /* Gradient background */
+  border: none;
+  color: white;
+  border-radius: 8px;
+  /* More rounded corners */
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+  /* More pronounced shadow */
+  transition: all 0.3s ease;
+  min-width: fit-content;
+  /* Prevent buttons from becoming too small */
+}
+
+.report2-buttons button:hover {
+  background: linear-gradient(135deg, #3a5156, #2d3840);
+  /* Darker gradient on hover */
+  transform: translateY(-2px);
+  /* Lift effect on hover */
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.6);
+  /* Stronger shadow on hover */
+}
+
+/* Modal overlay */
+.modal-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  /* Changed from 100vw to 100% to prevent horizontal scroll issues */
+  height: 100vh;
+  background-color: rgba(0, 0, 0, 0.8);
+  /* Darker overlay */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+  overflow: hidden;
+  /* Prevent scroll/vibration of the overlay itself */
+  overscroll-behavior: contain;
+  /* Prevent mouse events from affecting background */
+  pointer-events: none;
+}
+
+/* Modal content */
+.modal-content {
+  background: #2c3249;
+  /* Card background color for modal */
+  padding: 30px;
+  /* Consistent padding */
+  width: 90%;
+  max-width: 900px;
+  /* Consistent max-width */
+  border-radius: 12px;
+  /* Consistent border-radius */
+  position: relative;
+  overflow-y: auto;
+  overflow-x: auto;
+  max-height: 90vh;
+  max-width: 98vw;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.7);
+  /* Consistent, stronger shadow */
+  z-index: 1001;
+  color: #e0e0e0;
+  /* Light text for modal content */
+  border: 1px solid #4a5468;
+  /* Consistent subtle border */
+  overscroll-behavior: contain;
+  /* Prevents scroll chaining for modal content */
+  /* Allow mouse events within modal content */
+  pointer-events: auto;
+}
+
+/* Close button */
+.close-button {
+  position: sticky;
+  top: 15px;
+  right: 20px;
+  background: #dc3545;
+  /* Red close button */
+  color: white;
+  border: none;
+  font-size: 20px;
+  border-radius: 50%;
+  width: 35px;
+  height: 35px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  float: right;
+  z-index: 1100;
+}
+
+.close-button:hover {
+  background: #c82333;
+}
+
+/* Table styling */
+.preview-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+  background-color: #2c3249;
+  /* Card background for table */
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.preview-table th,
+.preview-table td {
+  border: 1px solid #4a5468;
+  /* Darker border */
+  padding: 12px 16px;
+  text-align: left;
+  font-size: 1rem;
+  color: #e0e0e0;
+  /* Light text for cells */
+}
+
+.preview-table th {
+  background-color: #4a5468;
+  /* Darker header for table */
+  color: white;
+  font-weight: bold;
+}
+
+.preview-table tbody tr:nth-child(even) {
+  background-color: #3a414e;
+  /* Darker alternating rows */
+}
+
+.preview-table tbody tr:hover {
+  background-color: #5a6b7e;
+  /* Slightly lighter on hover */
+}
+
+.last-col {
+  background-color: #ff8a80 !important;
+  color: #1e2439 !important;
+  font-weight: bold;
+}
+
+/* Header for modal */
+.report2-header {
+  text-align: center;
+  margin-bottom: 20px;
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: #e0e0e0;
+  /* Light color for report header */
+  display: flex;
+  /* Added for centering content */
+  align-items: center;
+  justify-content: center;
+}
+
+.modal-table-scroll {
+  max-height: 65vh;
+  overflow-y: auto;
+  overflow-x: auto;
+}
+
+/* Responsive styles */
+@media (max-width: 768px) {
+  .report2-container {
+    padding: 15px;
+    width: 95%;
+    min-height: 180px;
+  }
+
+  .report2-label,
+  .report2-select,
+  .report2-buttons {
+    width: 100%;
+    /* Take full width on small screens */
+    max-width: unset;
+    /* Remove max-width on small screens */
+  }
+
+  .report2-select {
+    padding: 10px 25px 10px 15px;
+    /* Adjust padding for smaller screens */
+    background-position: right 10px center;
+    background-size: 1em;
+  }
+
+  .report2-buttons {
+    flex-direction: column;
+    /* Stack buttons vertically on small screens */
+    gap: 10px;
+    /* Reduced gap for stacked buttons */
+  }
+
+  .report2-buttons button {
+    width: 100%;
+    /* Make buttons full width when stacked */
+    padding: 10px 20px;
+    /* Adjust padding for smaller screens */
+  }
+
+  .modal-content {
+    width: 95%;
+    padding: 20px;
+    max-height: 85vh;
+  }
+
+  .preview-table {
+    font-size: 0.9rem;
+    display: block;
+    overflow-x: auto;
+    white-space: nowrap;
+  }
+
+  .preview-table th,
+  .preview-table td {
+    padding: 8px 10px;
+  }
+
+  .close-button {
+    width: 30px;
+    height: 30px;
+    font-size: 18px;
+  }
+
+  .report2-header {
+    font-size: 1.3rem;
+    padding-bottom: 10px;
+  }
+}

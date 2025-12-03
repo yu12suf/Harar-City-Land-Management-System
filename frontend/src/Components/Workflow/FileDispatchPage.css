@@ -1,0 +1,533 @@
+/* FileDispatchPage.css */
+
+/* Define dark theme variables for consistency */
+:root {
+  --primary-bg: #121212;
+  /* Very dark background */
+  --secondary-bg: #1a1a2e;
+  /* Darker main content background */
+  --card-bg: #222f40;
+  /* Dark card background */
+  --text-light: #FFFFFF;
+  /* White text for general content */
+  --text-medium: #F0F0F0;
+  /* Slightly off-white for secondary text/labels */
+  --text-dark: #FFFFFF;
+  /* White text for prominent elements like headers, buttons */
+  --accent-purple: #bb86fc;
+  /* Purple accent */
+  --accent-teal: #03dac6;
+  /* Teal accent */
+  --border-color: #3a3f57;
+  /* Darker border for separation */
+  --input-bg-dark: #314152;
+  /* Dark background for input fields */
+  --input-border-dark: #4a5d6f;
+  /* Dark border for input fields */
+  --table-header-bg: #282c3f;
+  /* Dark background for table headers */
+  --table-row-even-bg: #1a1a2e;
+  /* Darker background for even table rows */
+  --table-row-hover-bg: #212c3b;
+  /* Hover background for table rows */
+  --button-primary-bg: linear-gradient(90deg, #bb86fc 0%, #03dac6 100%);
+  /* Primary button gradient */
+  --button-primary-hover-bg: linear-gradient(90deg, #9c6ad6 0%, #01a299 100%);
+  /* Primary button hover */
+  --button-secondary-bg: #4a5d6f;
+  /* Secondary button dark gray */
+  --button-secondary-hover-bg: #5d7083;
+  /* Secondary button hover */
+  --error-color: #cf6679;
+  /* Error text color */
+  --success-color: #4caf50;
+  /* Success text color */
+  --warning-color: #ffc107;
+  /* Warning text color */
+  --info-color: #17a2b8;
+  /* Info text color */
+}
+
+body {
+  font-family: 'Inter', sans-serif;
+  background-color: var(--primary-bg);
+  /* Use primary background from root */
+  color: var(--text-light);
+  /* Default text color for the page */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.file-dispatch-page-container {
+  min-height: 100vh;
+  background-color: var(--secondary-bg);
+  /* Use secondary background from root */
+  color: var(--text-light);
+  /* Ensure text color applies to the container */
+  padding: 20px;
+  /* Add padding for better spacing */
+}
+
+/* Scrollbar Styling for dark themes */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #2c2c2c;
+  /* Darker track */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #555;
+  /* Medium dark thumb */
+  border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #888;
+  /* Lighter thumb on hover */
+}
+
+/* Material-UI Overrides for dark theme visibility */
+
+/* General Paper (Card, TableContainer, etc.) */
+.MuiPaper-root {
+  background-color: var(--card-bg) !important;
+  color: var(--text-light) !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+  /* Stronger shadow for dark theme */
+  border: 1px solid var(--border-color) !important;
+  /* Subtle border */
+}
+
+/* Typography elements */
+.MuiTypography-root {
+  color: var(--text-light) !important;
+}
+
+/* Buttons */
+.MuiButton-root {
+  color: var(--text-dark) !important;
+  /* White text for all buttons */
+}
+
+.MuiButton-contained {
+  background: var(--button-primary-bg) !important;
+  color: var(--text-dark) !important;
+  font-weight: 600 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3) !important;
+  transition: all 0.3s ease !important;
+}
+
+.MuiButton-contained:hover {
+  background: var(--button-primary-hover-bg) !important;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.4) !important;
+}
+
+.MuiButton-outlined {
+  color: var(--accent-purple) !important;
+  border-color: var(--accent-purple) !important;
+}
+
+.MuiButton-outlined:hover {
+  background-color: rgba(187, 134, 252, 0.1) !important;
+  /* Light purple hover */
+  border-color: var(--accent-purple) !important;
+}
+
+.MuiButton-text {
+  color: var(--text-medium) !important;
+}
+
+.MuiButton-text:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+}
+
+/* Icons in buttons */
+.MuiButton-root .MuiSvgIcon-root {
+  color: inherit !important;
+  /* Inherit color from button text */
+}
+
+/* Table elements */
+.MuiTable-root {
+  background-color: var(--card-bg) !important;
+}
+
+.MuiTableHead-root {
+  background-color: var(--table-header-bg) !important;
+}
+
+.MuiTableCell-head {
+  color: var(--text-dark) !important;
+  /* White text for table headers */
+  font-weight: 700 !important;
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.MuiTableCell-body {
+  color: var(--text-light) !important;
+  /* White text for table body */
+  background-color: var(--secondary-bg) !important;
+  /* Default dark background for rows */
+  border-bottom: 1px solid var(--border-color) !important;
+}
+
+.MuiTableRow-root:nth-of-type(even) .MuiTableCell-body {
+  background-color: var(--table-row-even-bg) !important;
+  /* Darker for even rows */
+}
+
+.MuiTableRow-root:hover .MuiTableCell-body {
+  background-color: var(--table-row-hover-bg) !important;
+  /* Dark hover effect */
+}
+
+/* Checkboxes */
+.MuiCheckbox-root {
+  color: var(--accent-teal) !important;
+  /* Teal checkbox color */
+}
+
+.MuiCheckbox-root.Mui-checked {
+  color: var(--accent-teal) !important;
+}
+
+/* Form Controls (Select, TextField) */
+.MuiFormControl-root .MuiInputLabel-root {
+  color: var(--text-medium) !important;
+  /* Light label color */
+}
+
+.MuiFormControl-root .MuiInputLabel-root.Mui-focused {
+  color: var(--accent-teal) !important;
+  /* Teal on focus */
+}
+
+.MuiInputBase-input {
+  color: var(--text-light) !important;
+  /* White input text */
+}
+
+.MuiOutlinedInput-root {
+  background-color: var(--input-bg-dark) !important;
+  /* Dark input background */
+  border-radius: 8px !important;
+}
+
+.MuiOutlinedInput-notchedOutline {
+  border-color: var(--input-border-dark) !important;
+  /* Dark input border */
+}
+
+.MuiOutlinedInput-root:hover .MuiOutlinedInput-notchedOutline {
+  border-color: var(--accent-teal) !important;
+  /* Teal border on hover */
+}
+
+.MuiOutlinedInput-root.Mui-focused .MuiOutlinedInput-notchedOutline {
+  border-color: var(--accent-teal) !important;
+  /* Teal border on focus */
+  box-shadow: 0 0 0 3px rgba(3, 218, 198, 0.3) !important;
+  /* Teal glow on focus */
+}
+
+/* Placeholder text */
+.MuiInputBase-input::placeholder {
+  color: var(--text-medium) !important;
+  /* Ensure placeholder is visible */
+  opacity: 0.7 !important;
+  /* Slightly less opaque than normal text */
+}
+
+/* Select dropdown specific styles */
+.MuiSelect-select {
+  background-color: var(--input-bg-dark) !important;
+  color: var(--text-light) !important;
+}
+
+.MuiSelect-icon {
+  color: var(--text-medium) !important;
+}
+
+.MuiMenu-paper {
+  background-color: var(--input-bg-dark) !important;
+  /* Background for dropdown menu */
+  color: var(--text-light) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4) !important;
+}
+
+.MuiMenuItem-root {
+  color: var(--text-light) !important;
+  /* Text color for menu items */
+}
+
+.MuiMenuItem-root:hover {
+  background-color: #3a4b5d !important;
+  /* Darker hover for menu items */
+}
+
+
+/* Chips */
+.MuiChip-root {
+  background-color: var(--accent-purple) !important;
+  /* Default chip background */
+  color: var(--text-dark) !important;
+  /* White text for chips */
+  font-weight: 600 !important;
+}
+
+.MuiChip-outlined {
+  background-color: transparent !important;
+  border-color: var(--accent-purple) !important;
+  color: var(--accent-purple) !important;
+}
+
+/* Tabs */
+.MuiTabs-indicator {
+  background-color: var(--accent-teal) !important;
+  /* Teal indicator for active tab */
+}
+
+.MuiTab-root {
+  color: var(--text-medium) !important;
+  /* Light text for inactive tabs */
+}
+
+.MuiTab-root.Mui-selected {
+  color: var(--text-dark) !important;
+  /* White text for selected tab */
+  font-weight: 700 !important;
+}
+
+/* Icons */
+.MuiIconButton-root {
+  color: var(--text-medium) !important;
+  /* General icon color */
+}
+
+.MuiIconButton-root:hover {
+  background-color: rgba(255, 255, 255, 0.08) !important;
+  /* Subtle hover for icons */
+}
+
+.MuiIconButton-colorPrimary {
+  color: var(--accent-teal) !important;
+  /* Teal color for primary icons */
+}
+
+.MuiIconButton-colorError {
+  color: var(--error-color) !important;
+  /* Red for error icons */
+}
+
+/* Alerts */
+.MuiAlert-root {
+  background-color: var(--card-bg) !important;
+  color: var(--text-light) !important;
+  border-radius: 8px !important;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2) !important;
+}
+
+.MuiAlert-standardSuccess {
+  background-color: rgba(76, 175, 80, 0.15) !important;
+  /* Light green background */
+  color: var(--success-color) !important;
+  border-color: var(--success-color) !important;
+}
+
+.MuiAlert-standardError {
+  background-color: rgba(207, 102, 121, 0.15) !important;
+  /* Light red background */
+  color: var(--error-color) !important;
+  border-color: var(--error-color) !important;
+}
+
+.MuiAlert-standardWarning {
+  background-color: rgba(255, 193, 7, 0.15) !important;
+  /* Light yellow background */
+  color: var(--warning-color) !important;
+  border-color: var(--warning-color) !important;
+}
+
+.MuiAlert-standardInfo {
+  background-color: rgba(23, 162, 184, 0.15) !important;
+  /* Light blue background */
+  color: var(--info-color) !important;
+  border-color: var(--info-color) !important;
+}
+
+/* Circular Progress */
+.MuiCircularProgress-root {
+  color: var(--accent-teal) !important;
+  /* Teal color for loading spinners */
+}
+
+/* Dialogs (Modals) */
+.MuiDialog-paper {
+  background-color: var(--card-bg) !important;
+  color: var(--text-light) !important;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6) !important;
+  border-radius: 12px !important;
+  border: 1px solid var(--border-color) !important;
+}
+
+.MuiDialogTitle-root {
+  color: var(--text-dark) !important;
+  border-bottom: 1px solid var(--border-color) !important;
+  text-align: center !important;
+  font-weight: 700 !important;
+  padding-bottom: 15px !important;
+}
+
+/* Specific styling for the `FileDispatchPage` typography which uses Material UI components */
+.MuiBox-root>.MuiTypography-h4 {
+  color: var(--text-dark) !important;
+  /* Ensures the main title is white */
+  margin-bottom: 20px !important;
+}
+
+.MuiBox-root>.MuiTypography-h6 {
+  color: var(--text-dark) !important;
+  /* Ensures section titles are white */
+}
+
+.MuiBox-root>.MuiTypography-body2 {
+  color: var(--text-medium) !important;
+  /* Ensures body text is lighter white */
+}
+
+/* Override `textSecondary` and other default colors for dark theme context */
+.MuiTableCell-body .MuiTypography-body2.MuiTypography-colorTextSecondary {
+  color: var(--text-medium) !important;
+  /* Ensure secondary text in table cells is visible */
+}
+
+.MuiInputAdornment-root .MuiSvgIcon-root {
+  color: var(--text-medium) !important;
+  /* Search icon in TextField */
+}
+
+/* Styling for the selected files summary box */
+.MuiBox-root[style*="background-color: rgb(255, 255, 255)"] {
+  /* Targeting the inline style for white background */
+  background-color: var(--card-bg) !important;
+  /* Use your dark card background */
+  color: var(--text-light) !important;
+  /* Ensure text is visible */
+  border-radius: 8px !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* Force selected tab text color to white and background to transparent, override any conflicts */
+.MuiTabs-root .MuiTab-root.Mui-selected {
+  color: #fff !important;
+  background: transparent !important;
+  font-weight: 700 !important;
+}
+
+/* Force section headers in cards to be white */
+.MuiCardContent-root .MuiTypography-h6 {
+  color: #fff !important;
+}
+
+/* Workflow Chart Specific Styles */
+.workflow-timeline-step {
+  transition: all 0.3s ease;
+}
+
+.workflow-timeline-step:hover {
+  transform: translateX(4px);
+}
+
+.workflow-step-icon {
+  transition: all 0.3s ease;
+}
+
+.workflow-step-icon.active {
+  animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(255, 152, 0, 0.7);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(255, 152, 0, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(255, 152, 0, 0);
+  }
+}
+
+/* Timeline line gradient animation */
+.timeline-line {
+  background: linear-gradient(180deg, #4caf50 0%, #2196f3 50%, #ff9800 100%);
+  animation: flow 3s ease-in-out infinite;
+}
+
+@keyframes flow {
+  0%, 100% {
+    opacity: 0.8;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* Risk assessment cards */
+.risk-card {
+  transition: all 0.3s ease;
+}
+
+.risk-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.3);
+}
+
+/* Workflow dialog enhancements */
+.workflow-dialog .MuiDialog-paper {
+  background: linear-gradient(135deg, #222f40 0%, #1a1a2e 100%);
+  border: 1px solid #3a4b5d;
+}
+
+.workflow-dialog .MuiDialogTitle-root {
+  background: linear-gradient(90deg, #222f40 0%, #2a344d 100%);
+  border-bottom: 2px solid #ff9800;
+}
+
+/* Step content hover effects */
+.workflow-step-content {
+  transition: all 0.3s ease;
+  cursor: pointer;
+}
+
+.workflow-step-content:hover {
+  background: #2a344d !important;
+  border-color: #4a5d6f !important;
+  transform: scale(1.02);
+}
+
+/* Status chip animations */
+.status-chip {
+  transition: all 0.3s ease;
+}
+
+.status-chip.active {
+  animation: glow 2s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    box-shadow: 0 0 5px rgba(255, 152, 0, 0.5);
+  }
+  to {
+    box-shadow: 0 0 20px rgba(255, 152, 0, 0.8);
+  }
+}

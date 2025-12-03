@@ -1,0 +1,317 @@
+/* frontend/src/components/Login/Login.css */
+
+/* Removed :root variables to prevent global conflicts.
+   Colors are now applied directly or scoped to .login-page / .login-card. */
+
+.login-page {
+  min-height: 100vh;
+  height: 100vh;
+  /* Ensure full viewport height */
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  /* Direct colors */
+  display: flex;
+  flex-direction: column;
+  overflow-y: auto;
+  /* Enable vertical scrolling */
+  font-family: "Inter", sans-serif;
+  /* Consistent font */
+  color: #222222;
+  /* Dark text for the page, default */
+}
+
+/* Center the login card below the header */
+.login-container {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  /* Add some padding around the card */
+}
+
+.login-card {
+  background-color: #FFFFFF;
+  /* Direct white for card background */
+  padding: 40px;
+  /* Increased padding */
+  border-radius: 16px;
+  /* More rounded corners */
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  /* Stronger shadow */
+  width: 100%;
+  max-width: 450px;
+  /* Slightly wider */
+  text-align: center;
+  box-sizing: border-box;
+  /* Include padding in width */
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  /* Subtle border for white card */
+  color: #222222;
+  /* Ensure text is dark on white */
+}
+
+.login-card h2 {
+  margin-bottom: 30px;
+  /* More space below title */
+  color: #6200EE;
+  /* Direct purple accent for title */
+  font-size: 2.2em;
+  /* Larger title */
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-shadow: 0 0 8px rgba(98, 0, 238, 0.3);
+  /* Soft glow matching accent */
+}
+
+.login-form-group {
+  /* Renamed from .form-group */
+  margin-bottom: 25px;
+  /* Increased margin */
+  text-align: left;
+}
+
+/* New specific class for login form labels */
+.login-form-label {
+  display: block;
+  margin-bottom: 10px;
+  color: #222222;
+  /* Direct dark text color */
+  font-weight: 600;
+  font-size: 1em;
+}
+
+.login-form-group input[type="text"],
+/* Renamed from .form-group input */
+.login-form-group input[type="password"] {
+  width: 100%;
+  padding: 14px 18px;
+  /* Increased padding */
+  border: 1px solid #BBBBBB;
+  /* Direct lighter border */
+  border-radius: 10px;
+  /* More rounded corners */
+  font-size: 1.05em;
+  box-sizing: border-box;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, background-color 0.3s ease;
+  background-color: #F5F5F5;
+  /* Direct lighter default background */
+  color: #222222;
+  /* Direct dark text on light input */
+}
+
+.login-form-group input[type="text"]:focus,
+/* Renamed from .form-group input */
+.login-form-group input[type="password"]:focus {
+  border-color: #6200EE;
+  /* Direct purple accent on focus */
+  outline: none;
+  box-shadow: 0 0 0 4px rgba(98, 0, 238, 0.3);
+  /* Matching glow */
+  background-color: #EEEEEE;
+  /* Direct slightly darker filled background on focus/input */
+}
+
+/* Style for filled inputs to change background */
+.login-form-group input[type="text"]:not(:placeholder-shown),
+/* Renamed from .form-group input */
+.login-form-group input[type="password"]:not(:placeholder-shown) {
+  background-color: #EEEEEE;
+  /* Direct slightly darker filled background */
+}
+
+.login-button {
+  background: linear-gradient(90deg, #234d26 0%, #2d3748 100%);
+  /* Direct gradient */
+  color: #FFFFFF;
+  /* Set text color to white for visibility */
+  padding: 15px 30px;
+  /* Larger button */
+  border: none;
+  border-radius: 10px;
+  /* More rounded corners */
+  font-size: 1.2em;
+  /* Larger font */
+  font-weight: 700;
+  /* Made bolder */
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+  width: 100%;
+  margin-top: 25px;
+  /* More margin */
+  box-shadow: 0 6px 15px rgba(35, 77, 38, 0.4);
+  /* Stronger shadow */
+  letter-spacing: 0.02em;
+}
+
+.login-button:hover {
+  background: linear-gradient(90deg, #2d5a30 0%, #3a475a 100%);
+  /* Slightly darker on hover */
+  transform: translateY(-3px);
+  /* More pronounced lift */
+  box-shadow: 0 10px 25px rgba(35, 77, 38, 0.5);
+  /* Enhanced shadow on hover */
+}
+
+.login-button:active {
+  transform: translateY(0);
+  box-shadow: 0 2px 5px rgba(35, 77, 38, 0.2);
+  /* Reset shadow on click */
+}
+
+.error-message {
+  color: #B00020;
+  /* Direct error color */
+  margin-top: 15px;
+  font-size: 0.95em;
+  font-weight: 500;
+  background-color: rgba(176, 0, 32, 0.15);
+  /* Light red background for error */
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #B00020;
+}
+
+.success-message {
+  color: #00C853;
+  /* Direct success color */
+  margin-top: 15px;
+  font-size: 0.95em;
+  font-weight: 500;
+  background-color: rgba(0, 200, 83, 0.15);
+  /* Light green background for success */
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #00C853;
+}
+
+/* Header: full width, modern color, bigger height */
+.header.login-header {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background: linear-gradient(90deg, #1f2a40 0%, #161b2e 100%);
+  /* Darker gradient for header */
+  padding: 1.5rem 2rem;
+  height: 120px;
+  /* Slightly reduced height for better balance */
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+  /* More prominent shadow */
+  margin-bottom: 0;
+  /* No margin-bottom as container handles spacing */
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  /* Subtle border at bottom */
+}
+
+.header.login-header .logo {
+  /* Specificity for logos in login header */
+  height: 80px;
+  /* Slightly smaller logo */
+  object-fit: contain;
+  filter: drop-shadow(0 0 8px rgba(255, 255, 255, 0.1));
+  /* Subtle glow on logo */
+}
+
+.header.login-header .project-title {
+  /* Specificity for title in login header */
+  flex-grow: 1;
+  text-align: center;
+  font-size: 2.5rem;
+  /* Larger font for title */
+  font-weight: 700;
+  color: #03DAC6;
+  /* Direct teal color for project title */
+  letter-spacing: 1px;
+  text-shadow: 0 0 10px rgba(3, 218, 198, 0.4);
+  /* Stronger glow for title */
+  margin: 0 20px;
+  /* Space around title */
+}
+
+/* Footer styles */
+.footer {
+  text-align: center;
+  padding: 20px;
+  color: #888;
+  font-size: 0.9em;
+  background-color: #1a1a2e;
+  /* Dark background for footer */
+  border-top: 1px solid rgba(255, 255, 255, 0.05);
+  /* Subtle border */
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .login-card {
+    margin: 20px;
+    padding: 30px 20px;
+    /* Adjust padding for smaller screens */
+    max-width: 90%;
+    /* Allow wider card on small screens */
+  }
+
+  .login-card h2 {
+    font-size: 1.8em;
+    /* Adjust title size */
+  }
+
+  .login-form-group input {
+    /* Renamed from .form-group input */
+    padding: 12px 15px;
+    /* Adjust input padding */
+  }
+
+  .login-button {
+    padding: 12px 25px;
+    /* Adjust button padding */
+    font-size: 1.1em;
+    /* Adjust button font size */
+  }
+
+  .header.login-header {
+    flex-direction: column;
+    /* Stack items vertically in header */
+    height: auto;
+    /* Auto height */
+    padding: 1rem 1rem;
+    gap: 10px;
+    /* Gap between stacked items */
+  }
+
+  .header.login-header .logo {
+    height: 60px;
+    /* Adjust logo size */
+  }
+
+  .header.login-header .project-title {
+    font-size: 1.5rem;
+    /* Adjust project title size */
+    margin: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .login-card {
+    padding: 25px 15px;
+  }
+
+  .login-card h2 {
+    font-size: 1.5em;
+  }
+
+  .login-form-label {
+    /* Adjusted for responsiveness */
+    font-size: 0.9em;
+  }
+
+  .login-form-group input {
+    /* Renamed from .form-group input */
+    font-size: 0.9em;
+  }
+
+  .login-button {
+    font-size: 1em;
+  }
+}
