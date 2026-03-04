@@ -14,7 +14,6 @@ import {
 } from "@mui/material";
 import FolderIcon from "@mui/icons-material/Folder";
 import PeopleIcon from "@mui/icons-material/People";
-import AssessmentIcon from "@mui/icons-material/Assessment";
 import CloudUploadIcon from "@mui/icons-material/CloudUpload";
 import VerifiedUserIcon from "@mui/icons-material/VerifiedUser";
 import CropSquareIcon from "@mui/icons-material/CropSquare";

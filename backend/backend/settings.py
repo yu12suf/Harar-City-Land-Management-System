@@ -8,6 +8,7 @@ import os
 from pathlib import Path
 from datetime import timedelta
 from dotenv import load_dotenv
+import dj_database_url
 
 # Load environment variables from a .env file (if present)
 load_dotenv()
@@ -15,13 +16,15 @@ load_dotenv()
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
 
-# SECURITY WARNING: keep the secret key used in production!
-SECRET_KEY = 'django-insecure-!b=5gk4jyujc$kqk*%@09*0e#u+qef6128on_im#qpe=^)fjqu'
+# SECURITY WARNING: keep the secret key used in production secret!
+# Use an environment variable for your secret key.
+SECRET_KEY = os.environ.get('SECRET_KEY', 'optional-default-for-dev')
 
 # SECURITY WARNING: don't run with debug turned on in production!
+# Use an environment variable to toggle DEBUG (set DJANGO_DEBUG=True in local .env)
 DEBUG = os.getenv('DJANGO_DEBUG', 'False') == 'True'
 
-ALLOWED_HOSTS = ['localhost', '127.0.0.1', '10.10.10.168', '10.10.10.13']
+ALLOWED_HOSTS = ['localhost', '127.0.0.1', '.onrender.com']
 
 # Application definition
 INSTALLED_APPS = [
@@ -40,13 +43,13 @@ INSTALLED_APPS = [
 
     # Your apps
     'core',
-    'accounts',
-     # Add your new accounts app here (make sure you create it!)
+    'accounts',      # make sure this app exists
 ]
 
 MIDDLEWARE = [
-    'corsheaders.middleware.CorsMiddleware',  # Must come before CommonMiddleware
+    'corsheaders.middleware.CorsMiddleware',      # must come early
     'django.middleware.security.SecurityMiddleware',
+    'whitenoise.middleware.WhiteNoiseMiddleware', # serves static files efficiently
     'django.contrib.sessions.middleware.SessionMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
@@ -75,15 +78,13 @@ TEMPLATES = [
 WSGI_APPLICATION = 'backend.wsgi.application'
 
 # Database
+# Use DATABASE_URL environment variable (set on Render)
 DATABASES = {
-   'default': {
-       'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'fmsystem_db',
-        'USER':  'postgres',
-        'PASSWORD':  'Postgree',
-        'HOST': 'localhost',
-        'PORT': '5432',
-    }
+    'default': dj_database_url.config(
+        default=os.environ.get('DATABASE_URL'),
+        conn_max_age=600,
+        ssl_require=True
+    )
 }
 
 # Password validation
@@ -100,8 +101,12 @@ TIME_ZONE = 'UTC'
 USE_I18N = True
 USE_TZ = True
 
-# Static and media files
+# Static files (CSS, JavaScript, Images)
 STATIC_URL = 'static/'
+STATIC_ROOT = os.path.join(BASE_DIR, 'staticfiles')
+STATICFILES_STORAGE = 'whitenoise.storage.CompressedManifestStaticFilesStorage'
+
+# Media files (user uploads)
 MEDIA_URL = '/media/'
 MEDIA_ROOT = BASE_DIR / 'media'
 
@@ -111,8 +116,8 @@ DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 REST_FRAMEWORK = {
     'DEFAULT_AUTHENTICATION_CLASSES': (
         'rest_framework_simplejwt.authentication.JWTAuthentication',
-        'rest_framework.authentication.SessionAuthentication',  # Optional for browsable API
-        'rest_framework.authentication.BasicAuthentication',   # Optional for simple testing
+        'rest_framework.authentication.SessionAuthentication',   # optional for browsable API
+        'rest_framework.authentication.BasicAuthentication',     # optional for simple testing
     ),
     'DEFAULT_PERMISSION_CLASSES': (
         'rest_framework.permissions.IsAuthenticated',
@@ -121,14 +126,15 @@ REST_FRAMEWORK = {
 
 # Simple JWT configuration
 SIMPLE_JWT = {
-        'ACCESS_TOKEN_LIFETIME': timedelta(minutes=10),
-        'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
-        'ROTATE_REFRESH_TOKENS': True, # This is often enabled with token_blacklist
-        'BLACKLIST_AFTER_ROTATION': True, # This makes logout effective
-        'UPDATE_LAST_LOGIN': True, # Good practice
+    'ACCESS_TOKEN_LIFETIME': timedelta(minutes=10),
+    'REFRESH_TOKEN_LIFETIME': timedelta(days=1),
+    'ROTATE_REFRESH_TOKENS': True,
+    'BLACKLIST_AFTER_ROTATION': True,
+    'UPDATE_LAST_LOGIN': True,
 
     'ALGORITHM': 'HS256',
-    'SIGNING_KEY': 'django-insecure-!b=5gk4jyujc$kqk*%@09*0e#u+qef6128on_im#qpe=^)fjqu',
+    # SIGNING_KEY is intentionally omitted – it will default to Django's SECRET_KEY
+    # 'SIGNING_KEY': '...',   # ❌ Do NOT hardcode – removed for security
     'VERIFYING_KEY': None,
     'AUDIENCE': None,
     'ISSUER': None,
@@ -149,15 +155,18 @@ SIMPLE_JWT = {
 
     'SLIDING_TOKEN_LIFETIME': timedelta(minutes=5),
     'SLIDING_TOKEN_REFRESH_LIFETIME': timedelta(days=1),
+
+    # Custom serializer – ensure 'accounts.serializers.MyTokenObtainPairSerializer' exists
     'TOKEN_OBTAIN_SERIALIZER': 'accounts.serializers.MyTokenObtainPairSerializer',
 }
 
-# CORS settings — allow frontend in dev
+# CORS settings
 CORS_ALLOWED_ORIGINS = [
-    "http://localhost:3000",  # React/Vue frontend dev server
-    "http://10.10.10.168:3000",  # React/Vue frontend dev server
-    "http://10.10.10.13:3000",  # Alternative IP for frontend
+    "http://localhost:3000",
+    "http://10.10.10.168:3000",
+    "http://10.10.10.13:3000",
     "http://10.10.10.168:8000",
-    # Add production frontend URLs here
+    # Add your production frontend URL here after deployment, e.g.
+    # "https://my-react-frontend.vercel.app",
 ]
 CORS_ALLOW_CREDENTIALS = True

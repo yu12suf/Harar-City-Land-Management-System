@@ -9,15 +9,11 @@ import {
   IconButton,
   Box,
   Typography,
-  Divider,
-  Button,
 } from "@mui/material";
 import {
   AccountCircle,
   Person,
-  Settings,
   Logout,
-  KeyboardArrowDown,
   Dashboard as DashboardIcon,
   Assessment as ReportsIcon,
   BarChart as GraphsIcon,
@@ -25,7 +21,6 @@ import {
   History as AuditLogsIcon,
   Business as DepartmentsIcon,
   TrendingUp as WorkflowDashboardIcon,
-  Home as VisitWebsiteIcon,
   Notifications as NotificationsIcon,
 } from "@mui/icons-material";
 import "./AdminLayout.css";

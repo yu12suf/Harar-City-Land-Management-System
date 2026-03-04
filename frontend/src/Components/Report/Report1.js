@@ -13,8 +13,9 @@ const Report1 = () => {
     type: "success",
   });
 
-  // Store original body styles to restore them later
+  // eslint-disable-next-line no-unused-vars
   const originalBodyOverflow = useRef("");
+  // eslint-disable-next-line no-unused-vars
   const originalBodyPaddingRight = useRef("");
 
   useEffect(() => {

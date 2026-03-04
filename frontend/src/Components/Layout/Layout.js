@@ -9,8 +9,6 @@ import {
   Box,
   Typography,
   Divider,
-  ListItemIcon,
-  ListItemText,
   CssBaseline,
   Badge,
 } from "@mui/material";
@@ -18,7 +16,6 @@ import {
   AccountCircle,
   Person,
   Logout,
-  KeyboardArrowDown,
   ChevronLeft as ChevronLeftIcon, // Left arrow for sidebar toggle
   ChevronRight as ChevronRightIcon, // Right arrow for sidebar toggle
   Dashboard as DashboardIcon, // For Workflow Dashboard
@@ -77,7 +74,7 @@ const Layout = ({ children, onLogout }) => {
     try {
       // You may need to adjust this endpoint to match your backend
       const files = await import("../../services/workflowService").then((m) =>
-        m.default.getMyAssignedFiles()
+        m.default.getMyAssignedFiles(),
       );
       setQueueCount(files.filter((f) => f.status === "DISPATCHED").length);
     } catch (error) {
@@ -109,8 +106,6 @@ const Layout = ({ children, onLogout }) => {
   const toggleDesktopSidebarCollapse = () => {
     setIsSidebarCollapsed(!isSidebarCollapsed);
   };
-
-  const open = Boolean(anchorEl);
 
   // Check user permissions for workflow features
   const isFileRoomOperator = userGroups.includes("File Tracker");

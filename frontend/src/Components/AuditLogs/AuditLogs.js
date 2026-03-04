@@ -21,13 +21,7 @@ import {
   Close as CloseIcon,
   Login as LoginIcon,
   Logout as LogoutIcon,
-  Edit as EditIcon,
-  Delete as DeleteIcon,
   FileCopy as FileIcon,
-  Visibility as ViewIcon,
-  ListAlt as ListIcon,
-  CloudUpload as UploadIcon,
-  SwapHoriz as ReplaceIcon,
   ArrowBack as ArrowBackIcon,
   ArrowForward as ArrowForwardIcon,
 } from "@mui/icons-material";

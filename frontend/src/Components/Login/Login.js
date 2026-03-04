@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import authService from "../../services/authService"; // Adjust path if needed
-import logo from "../../Images/logo.png"; // Adjust path if needed
 import "./Login.css"; // Import your CSS file
 
 const Login = ({ onLoginSuccess }) => {
